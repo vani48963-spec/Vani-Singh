@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vani Singh — contact</title>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Main"><a class="navlogo" href="index.html" aria-label="Vani Singh, home"><span></span></a><a href="work.html">Work</a><a href="about.html">About</a><a href="contact.html" aria-current="page">Contact</a></nav>
+</header>
+
+<main class="contactpage">
+  <p class="alabel">Contact</p>
+  <h1 data-rise>Say hello.</h1>
+  <p data-rise>Open to roles in communication, interaction and speculative design, at studios and research labs.</p>
+</main>
+
+<footer class="foot" id="contact" aria-labelledby="foot-h">
+  <div class="bulge" aria-hidden="true"><svg viewBox="0 0 1000 200" preserveAspectRatio="none"><path d="M0 200 C 230 200 330 0 500 0 S 770 200 1000 200 Z" fill="#2b2a28"/></svg></div>
+  <div class="fwrap">
+    <div class="fmain">
+      <h2 id="foot-h">Let's work together.</h2>
+      <button class="mail" type="button" id="mail" data-email="s.vani@iitg.ac.in">s.vani@iitg.ac.in <small>copy</small></button>
+      <p class="copied" id="copied" role="status" aria-live="polite"></p>
+      <ul class="flinks" aria-label="Elsewhere">
+        <li><a href="https://www.linkedin.com/in/singh-vani/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        <li><a href="https://www.behance.net/vanisingh10" target="_blank" rel="noopener">Behance ↗</a></li>
+        <li><a href="#" target="_blank" rel="noopener">IITG Media Lab ↗</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fbase">
+    <span>© 2026 Vani Singh</span>
+    <a id="totop" class="totop" href="index.html"><span class="rb" aria-hidden="true"></span><span>Back to the hole</span></a>
+  </div>
+</footer>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/site.js" defer></script>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+  if(window.gsap&&window.ScrollTrigger&&!matchMedia('(prefers-reduced-motion: reduce)').matches){gsap.registerPlugin(ScrollTrigger);
+    gsap.fromTo('.bulge',{scaleY:1},{scaleY:0,ease:'none',scrollTrigger:{trigger:'.foot',start:'top bottom',end:'top 62%',scrub:.6}});}
+});
+</script>
+</body>
+</html>
