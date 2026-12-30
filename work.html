@@ -168,7 +168,7 @@ if(!canHover&&!reduce){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){lenses.find(l=>l.el===e.target).playOnce();io.unobserve(e.target);}}),{threshold:.6});
   lenses.forEach(l=>io.observe(l.el));
 }
-const G=window.gsap;if(G){G.registerPlugin(ScrollTrigger);if(window.Flip)G.registerPlugin(Flip);}
+const G=window.gsap;if(G){G.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});if(window.Flip)G.registerPlugin(Flip);}
 
 /* pick a kind of work: that card stays full size, the other two shrink in their own columns,
    and its projects arrive underneath on the same columns. Pick it again to go back to all three. */

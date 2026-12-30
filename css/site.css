@@ -550,3 +550,10 @@
 /* a card that has no page yet */
 .pcard a.fc:not([href]){cursor:default}
 .pcard .cs{position:absolute;left:5%;bottom:7%;background:#fff;border:1px solid #151515;padding:4px 8px;font:600 max(11px,calc(14 * var(--u)))/1 "Kode Mono",ui-monospace,monospace;color:#151515}
+
+/* phones: the three lenses stack, so the labels never run into each other */
+@media (max-width:599px){
+  .lenses{grid-template-columns:minmax(0,1fr);justify-items:center;row-gap:44px;padding:0 18px;margin:48px auto 110px}
+  .lens{width:min(64vw,260px)}
+  .lens h2{font-size:26px}
+}

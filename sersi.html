@@ -441,7 +441,7 @@ secs.forEach(s=>{const li=document.createElement('li');li.innerHTML=`<a href="#$
 const links=[...toc.querySelectorAll('a')];
 const spy=()=>{let cur=secs[0].id;const y=innerHeight*.35;
   secs.forEach(s=>{if(s.getBoundingClientRect().top<y)cur=s.id;});
-  links.forEach(a=>{const on=a.hash==='#'+cur;a.setAttribute('aria-current',on?'true':'false');if(on&&matchMedia('(max-width:900px)').matches)a.scrollIntoView({inline:'center',block:'nearest'});});};
+  links.forEach(a=>{const on=a.hash==='#'+cur;a.setAttribute('aria-current',on?'true':'false');if(on&&matchMedia('(max-width:900px)').matches)(a!==window.__stripOn&&(window.__stripOn=a,(s=>{if(s)s.scrollTo({left:s.scrollLeft+a.getBoundingClientRect().left-s.getBoundingClientRect().left-(s.clientWidth-a.offsetWidth)/2,behavior:'smooth'});})((()=>{let e=a.parentElement;while(e&&e!==document.body&&!(e.scrollWidth>e.clientWidth+1&&/auto|scroll/.test(getComputedStyle(e).overflowX)))e=e.parentElement;return e===document.body?null:e;})())));});};
 addEventListener('scroll',spy,{passive:true});addEventListener('load',spy);spy();
 
 /* video with sound: plays only after a click; clicking again pauses */

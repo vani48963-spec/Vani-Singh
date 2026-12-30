@@ -3,7 +3,7 @@
 (()=>{
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const canHover=matchMedia('(hover: hover) and (pointer: fine)').matches;
-const G=window.gsap;if(G&&window.ScrollTrigger)G.registerPlugin(ScrollTrigger);
+const G=window.gsap;if(G&&window.ScrollTrigger){G.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});}
 
 /* 1. Page transitions: an ink hole opens from where you click and swallows the page; the next page opens out of it. */
 const wipe=document.createElement('div');wipe.className='wipe';wipe.setAttribute('aria-hidden','true');document.body.appendChild(wipe);
