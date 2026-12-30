@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feels Like Data · Vani Singh</title>
+<meta name="description" content="Feels Like Data: heat sovereignty and the borrowed body of India's heat. A critical design project on the 'feels like' temperature, by Vani Singh.">
+<link rel="stylesheet" href="css/site.css">
+<style>
+  @font-face{font-family:"Manrope";src:url(manrope-500.woff2) format("woff2");font-weight:500;font-display:swap}
+  @font-face{font-family:"Manrope";src:url(manrope-700.woff2) format("woff2");font-weight:700;font-display:swap}
+  /* ---------- Feels Like Data: the deck's warm paper, heat orange and ink ---------- */
+  .fl{--paper:#fbf6ec;--ink:#161412;--grey:#5f5850;--line:#e8dfcf;--or:#f39a1e;--f:"Manrope",system-ui,sans-serif;--m:"Kode Mono",ui-monospace,monospace;background:var(--paper);color:var(--ink)}
+  .back{position:fixed;top:22px;left:24px;z-index:30;display:inline-flex;gap:.5em;align-items:center;padding:10px 16px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);
+    text-decoration:none;font:600 12px/1 var(--m);letter-spacing:.14em;text-transform:uppercase;box-shadow:3px 3px 0 var(--ink);transition:transform 160ms var(--ease-out),box-shadow 160ms var(--ease-out)}
+  @media (hover:hover) and (pointer:fine){ .back:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)} }
+  .back:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+
+  .flwrap{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1680px;margin:0 auto}
+  .side{position:sticky;top:0;height:100svh;overflow:auto;padding:110px 24px 40px 32px;border-right:1px solid var(--line);scrollbar-width:none}
+  .side::-webkit-scrollbar{display:none}
+  .side .proj{font:700 22px/1.2 var(--f);margin:0 0 6px}
+  .side .kind{font:500 13px/1.45 var(--f);color:var(--grey);margin:0 0 26px}
+  .side ol{list-style:none;margin:0;padding:0}
+  .side a{display:block;padding:7px 0;color:var(--grey);text-decoration:none;font:500 14px/1.35 var(--f);transition:color 200ms var(--ease-out),padding-left 200ms var(--ease-out)}
+  .side a[aria-current="true"]{color:var(--ink);box-shadow:inset 3px 0 0 var(--or);padding-left:12px;font-weight:700}
+  @media (hover:hover) and (pointer:fine){ .side a:hover{color:var(--ink)} }
+
+  main{min-width:0}
+  .slides{display:block;max-width:1300px;margin:0 auto;padding:clamp(90px,8vw,110px) 3vw 0}
+  .slide{position:relative;margin:0;line-height:0;scroll-margin-top:0}
+  .slide>img{width:100%;height:auto;display:block}
+  /* the FeelsLike™ prototype */
+  .proto{background:#fff;padding:clamp(28px,4vw,56px) 16px clamp(24px,3vw,40px);display:grid;justify-items:center}
+  .pframe{--s:1;width:calc(414px * var(--s));height:calc(868px * var(--s));position:relative}
+  .pframe iframe{position:absolute;left:0;top:0;width:414px;height:868px;border:0;transform:scale(var(--s));transform-origin:0 0;background:transparent}
+  .proto p{font:500 15px/1.5 var(--f);color:var(--grey);margin:18px 0 0;text-align:center;max-width:44ch}
+  /* the reel recordings: each sits exactly over its phone screen on the slide and plays when pressed */
+  .rec{position:absolute;overflow:hidden;border-radius:clamp(4px,1vw,14px);background:transparent}
+  .rec video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 220ms var(--ease-out)}
+  .rec.playing video{opacity:1}
+  .rec button{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
+  .rec button i{width:clamp(30px,3.6vw,54px);aspect-ratio:1;border-radius:50%;background:rgb(22 20 18 / .78);display:grid;place-items:center;box-shadow:0 0 0 2px rgb(255 255 255 / .85);
+    transition:transform 160ms var(--ease-out),opacity 200ms var(--ease-out)}
+  .rec button i::before{content:"";margin-left:12%;border-left:clamp(9px,1.1vw,16px) solid #fff;border-top:clamp(6px,.7vw,10px) solid transparent;border-bottom:clamp(6px,.7vw,10px) solid transparent}
+  .rec.playing button i{opacity:0}
+  .rec.playing button:hover i,.rec.playing button:focus-visible i{opacity:1}
+  .rec.playing button i::before{margin:0;width:32%;height:36%;border:0;border-left:4px solid #fff;border-right:4px solid #fff;box-sizing:border-box}
+  @media (hover:hover) and (pointer:fine){ .rec button:hover i{transform:scale(1.08)} }
+  .rec button:focus-visible{outline:3px solid var(--or);outline-offset:-3px}
+  .rec.missing button{display:none}
+  .hint{width:min(1300px,100%);font:500 13px/1.4 var(--f);color:var(--grey);margin:-6px 0 0}
+  .fl .endline{border-top-color:var(--line);margin-top:48px}
+
+  @media (max-width:900px){
+    .flwrap{grid-template-columns:minmax(0,1fr)}
+    .side{position:sticky;top:0;z-index:20;height:auto;padding:0;border-right:0;border-bottom:1px solid var(--line);background:var(--paper);overflow-x:auto}
+    .side .proj,.side .kind{display:none}
+    .side ol{display:flex;gap:22px;padding:12px 18px;white-space:nowrap}
+    .side a{padding:4px 0}
+    .side a[aria-current="true"]{box-shadow:inset 0 -3px 0 var(--or);padding-left:0}
+    .back{position:relative;top:auto;left:auto;margin:16px 0 12px 16px}
+    .slides{padding:0}
+  }
+  @media (prefers-reduced-motion:reduce){ .rec video,.rec button i{transition:none} }
+</style>
+</head>
+<body class="fl">
+<a class="back" href="work.html#sc"><span aria-hidden="true">←</span> Back to work</a>
+
+<div class="flwrap">
+  <aside class="side" aria-label="Sections">
+    <p class="proj">Feels Like Data</p>
+    <p class="kind">Heat sovereignty and the borrowed body of India's heat</p>
+    <ol id="toc"></ol>
+  </aside>
+  <main>
+    <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Feels Like Data: heat sovereignty and the borrowed body of India's heat</h1>
+    <div class="slides" id="slides"></div>
+  </main>
+</div>
+<p class="endline"><span>© 2026 Vani Singh</span><a class="totop" href="work.html#sc"><span class="rb" aria-hidden="true"></span><span>Back to work</span></a></p>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/site.js" defer></script>
+<script>
+const $=id=>document.getElementById(id);
+/* reel recordings: where each phone screen sits on its 1920 × 1080 slide (from the Figma file) */
+const REC={};   /* no reel videos: the slides show the recordings as stills */
+const CHAPTERS=[
+  ['cover-slide','Feels Like Data',[['01','Feels Like Data: heat sovereignty and the borrowed body of India\'s heat']]],
+  ['borrowed','The borrowed body',[['02','Meet the man who feels your heat for you'],['03','Terms and conditions apply']]],
+  ['felt','Felt heat',[['05','Remember May 30th?'],['06','The fan was on. It didn\'t help.']]],
+  ['content','Heat as content',[['07','Pre-sweated for your convenience'],['08','The weather arrives as content'],['09','Your phone felt it first']]],
+  ['standards','Bodies and standards',[['10','He\'s in the shade. We\'re not.'],['11','Guwahati, preheated to 55°C'],['13','Imported feelings'],['14','UPF 50+, terms and bodies apply'],['15','The label promises but the test was elsewhere'],['16','We localised the AC instead of the human'],['17','Global culture proceeds primarily from its edges']]],
+  ['labour','Heat and labour',[['18','Stay indoors (offer valid for AC owners)'],['19','Tip your rider, he\'s melting'],['20','The heat policy is a tip'],['21','Is productivity a moral requirement of poverty?']]],
+  ['sovereignty','Heat sovereignty',[['22','Heat sovereignty: not India\'s, the rider\'s'],['23','Who owns your sweat?'],['24','Each standard valorizes some point of view and silences another']]],
+  ['speculation','Speculation: FeelsLike™',[['25','Speculations'],['26','2032: your suffering now has a dashboard'],['27','Your suffering now has a dashboard'],['28','FeelsLike™ Live: everyone can feel it for you'],['29','Everyone can see your heat'],['30','FeelsLike™, your heat buddy'],['31','Laugh now. This is the roadmap.']]],
+  ['provocation','Provocation',[['32','A provocation'],['33','Feels like to whom? Thank you']]]];
+const host=$('slides');let first=true;
+/* the slides run together as one continuous deck; each chapter in the index jumps to its first slide */
+CHAPTERS.forEach(([id,label,slides])=>{
+  slides.forEach(([n,alt],k)=>{
+    const f=document.createElement('figure');f.className='slide';if(k===0)f.id=id;
+    f.innerHTML=`<img src="projects/fld/s${n}.webp" width="3200" height="1800" alt="${alt}" ${first?'fetchpriority="high"':'loading="lazy"'} decoding="async">`;first=false;
+    host.appendChild(f);
+    if(n==='28'){                      /* the FeelsLike™ prototype, to tap through, right after its screens */
+      const d=document.createElement('div');d.className='proto';d.id='prototype';
+      d.innerHTML=`<div class="pframe"><iframe src="projects/fld/feelslike-prototype.html" title="FeelsLike™ prototype: tap the tabs, the cards and the hottest markers" width="414" height="868" loading="lazy"></iframe></div>
+        <p>Try it: tap the tabs, the “Workers near you” card, or the hottest markers on the map.</p>`;
+      host.appendChild(d);
+    }
+  });
+});
+/* keep the phone at real size, shrinking only when the screen is narrower */
+function fitProto(){const p=document.querySelector('.pframe');if(!p)return;const s=Math.min(1,(p.parentElement.clientWidth-32)/414);
+  p.style.setProperty('--s',s);}
+addEventListener('resize',fitProto);addEventListener('load',fitProto);
+/* play / pause; only one reel plays at a time */
+const recs=[...document.querySelectorAll('.rec')];
+recs.forEach(r=>{const v=r.querySelector('video'),b=r.querySelector('button');
+  v.addEventListener('error',()=>r.classList.add('missing'));
+  b.addEventListener('click',()=>{
+    if(r.classList.contains('playing')){v.pause();r.classList.remove('playing');b.setAttribute('aria-label',b.getAttribute('aria-label').replace('Pause','Play'));return;}
+    recs.forEach(o=>{if(o!==r&&o.classList.contains('playing')){o.querySelector('video').pause();o.classList.remove('playing');}});
+    v.muted=false;v.play().then(()=>{r.classList.add('playing');b.setAttribute('aria-label',b.getAttribute('aria-label').replace('Play','Pause'));}).catch(()=>r.classList.add('missing'));
+  });});
+const SECTIONS=CHAPTERS.map(c=>[c[0],c[1]]);
+const toc=$('toc');
+SECTIONS.forEach(s=>{const li=document.createElement('li');li.innerHTML=`<a href="#${s[0]}">${s[1]}</a>`;toc.appendChild(li);});
+const links=[...toc.querySelectorAll('a')];
+const spy=()=>{let cur=SECTIONS[0][0];const y=innerHeight*.35;
+  SECTIONS.forEach(s=>{const el=$(s[0]);if(el&&el.getBoundingClientRect().top<y)cur=s[0];});
+  links.forEach(a=>{const on=a.hash==='#'+cur;a.setAttribute('aria-current',on?'true':'false');if(on&&matchMedia('(max-width:900px)').matches)a.scrollIntoView({inline:'center',block:'nearest'});});};
+addEventListener('scroll',spy,{passive:true});addEventListener('load',spy);spy();
+</script>
+</body>
+</html>

@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SERSI · Vani Singh</title>
+<meta name="description" content="SERSI: a musical instrument played by a swinging ball. Three towers sense the ball as it swings past and each plays its own sound.">
+<link rel="stylesheet" href="css/site.css">
+<style>
+  @font-face{font-family:"Saira";src:url(saira-400.woff2) format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"Saira";src:url(saira-600.woff2) format("woff2");font-weight:600;font-display:swap}
+  @font-face{font-family:"Saira";src:url(saira-800.woff2) format("woff2");font-weight:800;font-display:swap}
+  @font-face{font-family:"JetBrains Mono";src:url(jbmono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+  /* ---------- SERSI: the deck's own night purple, warm white, orange and violet ---------- */
+  .se{--bg:#120a14;--tx:#fff1e0;--q:#c9b3c9;--or:#ff7a35;--vi:#4320a0;--pan:#f2653a;--line:rgb(255 241 224 / .14);
+    --f:"Saira",system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace;background:var(--bg);color:var(--tx);font-family:var(--f)}
+  .back{position:fixed;top:22px;left:24px;z-index:30;display:inline-flex;gap:.5em;align-items:center;padding:10px 16px;border:1px solid var(--tx);background:var(--bg);color:var(--tx);
+    text-decoration:none;font:600 12px/1 "Kode Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;box-shadow:3px 3px 0 var(--tx);transition:transform 160ms var(--ease-out),box-shadow 160ms var(--ease-out)}
+  @media (hover:hover) and (pointer:fine){ .back:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--tx)} }
+  .back:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--tx)}
+
+  .sewrap{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1680px;margin:0 auto}
+  .side{position:sticky;top:0;height:100svh;overflow:auto;padding:110px 24px 40px 32px;border-right:1px solid var(--line);scrollbar-width:none}
+  .side::-webkit-scrollbar{display:none}
+  .side .proj{font:800 24px/1 var(--f);letter-spacing:.08em;margin:0 0 6px}
+  .side .kind{font:400 13px/1.4 var(--f);color:var(--q);margin:0 0 26px}
+  .side ol{list-style:none;margin:0;padding:0}
+  .side a{display:block;padding:5px 0;color:var(--q);text-decoration:none;font:400 14px/1.35 var(--f);transition:color 200ms var(--ease-out),padding-left 200ms var(--ease-out)}
+  .side a[aria-current="true"]{color:var(--tx);box-shadow:inset 2px 0 0 var(--or);padding-left:12px}
+  @media (hover:hover) and (pointer:fine){ .side a:hover{color:var(--tx)} }
+
+  main{min-width:0}
+  .sec{padding:clamp(56px,8vw,112px) clamp(20px,5vw,80px);scroll-margin-top:0;border-bottom:1px solid var(--line)}
+  .in{max-width:1040px;margin:0 auto}
+  h2{font:600 clamp(28px,3.2vw,44px)/1.1 var(--f);margin:0 0 24px;letter-spacing:.01em}
+  p{font:400 clamp(16px,1.25vw,19px)/1.65 var(--f);margin:0 0 16px;max-width:62ch}
+  .q{color:var(--q)}
+  .src{font:400 13px/1.5 var(--f);color:var(--q);margin-top:22px}
+  figure{margin:0}
+  figure img,figure video{display:block;width:100%;height:auto}
+  figcaption{font:400 14px/1.5 var(--f);color:var(--q);margin-top:12px}
+  .two{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+  .mono{font-family:var(--m);font-size:.92em}
+  .or{color:var(--or)}
+
+  /* 1. cover: the title sits in the empty left of the picture */
+  .cover{position:relative;padding:0;border-bottom:1px solid var(--line);overflow:hidden}
+  .cover img{width:100%;height:auto;display:block;min-height:420px;object-fit:cover;object-position:75% 50%}
+  .cover .t{position:absolute;left:clamp(20px,5vw,80px);top:50%;translate:0 -50%;max-width:min(36%,460px)}
+  .cover h1{font:800 clamp(64px,9vw,148px)/.9 var(--f);letter-spacing:.06em;margin:0 0 18px}
+  .cover .t p{font-size:clamp(18px,1.7vw,24px);line-height:1.4;margin:0}
+
+  /* 2. video with sound: a real play button, since browsers block sound until someone clicks */
+  .player{position:relative;border:1px solid var(--line)}
+  .play{position:absolute;inset:0;display:grid;place-items:center;background:rgb(18 10 20 / .25);border:0;cursor:pointer;color:var(--tx);transition:opacity 200ms var(--ease-out)}
+  .play span{display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border:1px solid var(--tx);background:rgb(18 10 20 / .7);font:600 15px/1 var(--f);letter-spacing:.06em}
+  .play span::before{content:"";width:0;height:0;border-left:13px solid var(--or);border-top:8px solid transparent;border-bottom:8px solid transparent}
+  @media (hover:hover) and (pointer:fine){ .play:hover span{border-color:var(--or)} }
+  .play:focus-visible span{outline:2px solid var(--or);outline-offset:3px}
+  .player.on .play{opacity:0;pointer-events:none}
+
+  /* 3. the name, one letter on each ball */
+  .balls{position:relative}
+  .balls b{position:absolute;translate:-50% -50%;font:800 clamp(22px,3.4vw,46px)/1 var(--f);color:var(--bg)}
+  .name{font:400 clamp(20px,2vw,28px)/1.4 var(--f);margin-top:26px}
+  .name span{color:var(--or);font-weight:600}
+
+  /* line drawings */
+  .draw{width:100%;height:auto;display:block}
+  .draw .ln{fill:none;stroke:var(--tx);stroke-width:2}
+  .draw .lq{fill:none;stroke:var(--q);stroke-width:1.5}
+  .draw .lo{fill:none;stroke:var(--or);stroke-width:2}
+  .draw text{font:400 15px var(--f);fill:var(--q)}
+
+  /* 5. three kinds of sound, as plain rows */
+  .kinds{margin:8px 0 0;padding:0}
+  .kinds div{padding:16px 0;border-top:1px solid var(--line)}
+  .kinds dt{font:600 18px/1.3 var(--f);margin:0 0 4px}
+  .kinds dd{margin:0;font:400 16px/1.6 var(--f);color:var(--q)}
+  .kinds div:last-child dt{color:var(--or)}
+  .note{border-left:2px solid var(--or);padding-left:16px;margin-top:22px}
+
+  /* 7. earlier works */
+  .works{list-style:none;margin:0;padding:0}
+  .works li{display:grid;grid-template-columns:90px 1fr;gap:20px;padding:20px 0;border-top:1px solid var(--line)}
+  .works .y{font:600 20px/1.3 var(--f);color:var(--or)}
+  .works h3{font:600 19px/1.3 var(--f);margin:0 0 6px}
+  .works h3 i{font-style:normal;font-weight:400;color:var(--q)}
+  .works p{margin:0;font-size:16px;color:var(--q)}
+
+  /* 8. parts, numbered on the picture */
+  .marked{position:relative}
+  .pin{position:absolute;translate:-50% -50%;width:30px;height:30px;border-radius:50%;background:var(--or);color:var(--bg);display:grid;place-items:center;font:600 15px/1 var(--f);box-shadow:0 0 0 4px rgb(18 10 20 / .5)}
+  .legend{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
+  .legend li{display:grid;grid-template-columns:30px 1fr;gap:14px;align-items:baseline;font:400 16px/1.55 var(--f);color:var(--q)}
+  .legend b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--or);color:var(--bg);font:600 14px/1 var(--f)}
+  .legend strong{color:var(--tx);font-weight:600}
+
+  /* 9. top view with the ball's path */
+  .over{position:absolute;inset:0;width:100%;height:100%}
+  .over circle{fill:none;stroke:var(--or);stroke-width:5;stroke-dasharray:18 14}
+  .over .n circle{fill:var(--or);stroke:none}
+  .over .n text{font:600 40px var(--f);fill:var(--bg);text-anchor:middle;dominant-baseline:central}
+
+  /* 10. the distance ruler */
+  .ruler{margin:28px 0 22px}
+  .bar{display:grid;grid-template-columns:20fr 10fr 14fr;height:46px;border:1px solid var(--line)}
+  .bar span{display:flex;align-items:center;padding:0 12px;font:600 14px/1.2 var(--f)}
+  .bar .on{background:var(--or);color:var(--bg)}
+  .bar .hold{background:repeating-linear-gradient(135deg,rgb(255 241 224 / .08) 0 8px,transparent 8px 16px)}
+  .bar .off{color:var(--q)}
+  .ticks{display:grid;grid-template-columns:20fr 10fr 14fr;font:400 13px/1 var(--m);color:var(--q);margin-top:8px}
+  .formula{font:400 15px/1.6 var(--m);background:rgb(255 241 224 / .05);border:1px solid var(--line);padding:14px 16px;display:inline-block;margin:6px 0 10px}
+
+  /* 12. code */
+  pre{margin:0;background:#0b060d;border:1px solid var(--line);padding:22px 24px;overflow:auto;font:400 15px/1.65 var(--m);color:var(--tx);tab-size:2}
+  pre .c{color:var(--q)}
+  pre .k{color:var(--or)}
+
+  /* 14. body and ball */
+  .pair{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(18px,3vw,36px);align-items:end}
+
+  /* 15. final prototype on violet, hanging from a thread */
+  .violet{background:var(--vi);position:relative;padding-top:0}
+  .violet .thread{position:absolute;left:0;right:0;top:0;pointer-events:none}
+  .violet .thread i{position:absolute;top:0;width:1px;background:rgb(255 241 224 / .75)}
+  .violet h2{padding-top:clamp(56px,8vw,112px)}
+
+  /* 16. other angles on orange */
+  .orange{background:var(--pan);color:var(--bg)}
+  .orange h2,.orange p{color:var(--bg)}
+  .angles{display:grid;grid-template-columns:1.2fr 1.2fr .8fr;gap:clamp(12px,2vw,28px);align-items:end;margin-top:8px}
+
+  .thanks{padding:0;border-bottom:0;position:relative}
+  .thanks .ty{position:absolute;left:clamp(20px,5vw,80px);top:clamp(28px,9vw,120px);margin:0;font:800 clamp(40px,6vw,96px)/1 var(--f);letter-spacing:.04em}
+  .thanks img{display:block;width:100%;height:auto}
+  .se .endline{border-top-color:var(--line);color:var(--q)}
+  .se .endline .totop{color:var(--tx)}
+
+  @media (max-width:900px){
+    .sewrap{grid-template-columns:minmax(0,1fr)}
+    .side{position:sticky;top:0;z-index:20;height:auto;padding:0;border-right:0;border-bottom:1px solid var(--line);background:var(--bg);overflow-x:auto}
+    .side .proj,.side .kind{display:none}
+    .side ol{display:flex;gap:22px;padding:12px 18px;white-space:nowrap}
+    .side a{padding:4px 0}
+    .side a[aria-current="true"]{box-shadow:inset 0 -2px 0 var(--or);padding-left:0}
+    .back{position:relative;top:auto;left:auto;margin:16px 0 12px 16px}
+    .two,.pair{grid-template-columns:1fr}
+    .cover img{min-height:0;aspect-ratio:4/5;object-position:72% 50%}
+    .cover .t{top:auto;bottom:24px;translate:none;max-width:none;right:20px;z-index:1}
+    .cover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(rgb(18 10 20 / 0),rgb(18 10 20 / .92))}
+    .works li{grid-template-columns:1fr;gap:4px}
+    .angles{grid-template-columns:1fr 1fr}
+    .angles figure:last-child{grid-column:1 / -1;max-width:60%;margin:0 auto}
+    .pin{width:24px;height:24px;font-size:13px}
+    .bar span{font-size:12px;padding:0 8px}
+  }
+  @media (prefers-reduced-motion:reduce){ .play,.side a{transition:none} }
+</style>
+</head>
+<body class="se">
+<a class="back" href="work.html#ip"><span aria-hidden="true">←</span> Back to work</a>
+
+<div class="sewrap">
+  <aside class="side" aria-label="Sections">
+    <p class="proj">SERSI</p>
+    <p class="kind">A musical instrument played by a swinging ball</p>
+    <ol id="toc"></ol>
+  </aside>
+  <main>
+    <!-- 1 -->
+    <section class="cover" id="cover" data-label="SERSI">
+      <img src="projects/sersi/01-cover-no-text.webp" width="1920" height="1080" alt="SERSI: a white round platform with three towers and a wooden ball hanging over the centre, in warm and violet light">
+      <div class="t"><h1>SERSI</h1><p>A musical instrument played by a swinging ball</p></div>
+    </section>
+
+    <!-- 2 -->
+    <section class="sec" id="video" data-label="Watch it play">
+      <div class="in">
+        <figure>
+          <div class="player" id="player">
+            <video id="playing" src="projects/sersi/02-sersi-playing.mp4" poster="projects/sersi/02-sersi-playing-poster.webp" playsinline preload="metadata" width="1280" height="720"></video>
+            <button class="play" type="button" id="playbtn" aria-label="Play the video with sound"><span>Play with sound</span></button>
+          </div>
+          <figcaption>Simulation with sound, made from a real photo</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="sec" id="name" data-label="What the name stands for">
+      <div class="in">
+        <h2>What the name stands for</h2>
+        <figure class="balls">
+          <img src="projects/sersi/03-name-balls.webp" width="1920" height="1080" loading="lazy" alt="Five glowing balls in an arc, from violet to warm white">
+          <b style="left:13.8%;top:39.7%">S</b><b style="left:31.9%;top:50.6%">E</b><b style="left:50%;top:54.1%">R</b><b style="left:68.1%;top:50.5%">S</b><b style="left:86.3%;top:39.8%">I</b>
+        </figure>
+        <p class="name"><span>S</span>onic <span>E</span>nvironment for <span>R</span>eactive <span>S</span>patial <span>I</span>nteraction</p>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="sec" id="philosophy" data-label="Philosophy of sound">
+      <div class="in two">
+        <div>
+          <h2>Philosophy of sound</h2>
+          <p>Every sound begins with something moving: a string, a drum skin, a voice in the throat. When sound is recorded, we lose the movement and keep only the sound.</p>
+          <p>SERSI brings the movement back. You watch the ball and hear it at the same time. There is no song stored inside. What you hear depends on how the ball is pushed, so each time is a little different.</p>
+        </div>
+        <figure>
+          <svg class="draw" viewBox="0 0 520 300" role="img" aria-label="A ball with a wave that fades out as it moves away from it">
+            <circle class="lo" cx="70" cy="150" r="30"/>
+            <path class="ln" d="M110 150 C 130 70, 150 70, 170 150 S 210 230, 230 150 S 262 98, 280 150 S 306 186, 322 150 S 342 126, 356 150 S 372 168, 384 150 S 398 140, 408 150 S 420 158, 428 150 S 440 146, 448 150 L 500 150"/>
+          </svg>
+          <figcaption>A swing fades out the way a sound does</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="sec" id="spatial" data-label="Why spatial sound?">
+      <div class="in two">
+        <figure><img src="projects/sersi/05-spatial-sound-art.webp" width="1024" height="720" loading="lazy" alt="A bright ball with bands of colour spreading out from it, like sound moving through space"></figure>
+        <div>
+          <h2>Why spatial sound?</h2>
+          <dl class="kinds">
+            <div><dt>Recorded sound</dt><dd>Plays the same for everyone, wherever they are standing.</dd></div>
+            <div><dt>Spatial sound</dt><dd>Comes from different places around you, so it changes when you move.</dd></div>
+            <div><dt>Interactive spatial sound</dt><dd>Also needs someone or something to move before it plays. SERSI is this kind.</dd></div>
+          </dl>
+          <p class="note q">The composer R. Murray Schafer gave the split between a sound and its source a name in 1969: schizophonia.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="sec" id="direction" data-label="How we hear direction">
+      <div class="in two">
+        <figure>
+          <svg class="draw" viewBox="0 0 440 320" role="img" aria-label="A head seen from above, with a sound arriving from the right reaching the right ear first">
+            <ellipse class="ln" cx="200" cy="170" rx="88" ry="104"/>
+            <path class="ln" d="M188 66 L200 50 L212 66"/>
+            <path class="ln" d="M112 150 q-18 20 0 40"/><path class="ln" d="M288 150 q18 20 0 40"/>
+            <circle class="lo" cx="404" cy="170" r="12"/>
+            <path class="lq" d="M392 170 L306 170" stroke-dasharray="6 6"/>
+            <path class="lq" d="M392 166 C 330 90, 170 40, 104 150" stroke-dasharray="6 6"/>
+            <text x="300" y="196">nearer ear first</text>
+          </svg>
+        </figure>
+        <div>
+          <h2>How we hear direction</h2>
+          <p>A sound from one side reaches one ear before the other. The gap is at most about 0.68 milliseconds, and the brain uses it to tell where the sound is.</p>
+          <p>SERSI also measures time. An echo from a ball 20 cm away takes about 1.18 milliseconds to come back.</p>
+          <p class="src">Source: University of Minnesota, Sensation and Perception. The 1.18 ms comes from the code: 20 × 2 ÷ 0.034 µs.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section class="sec" id="earlier" data-label="Earlier works">
+      <div class="in">
+        <h2>Earlier works</h2>
+        <ul class="works">
+          <li><span class="y">1920</span><div><h3>Theremin <i>· Leon Theremin</i></h3><p>Played without touching it. The distance of each hand from an antenna sets the pitch and volume.</p></div></li>
+          <li><span class="y">1968</span><div><h3>Pendulum Music <i>· Steve Reich</i></h3><p>Microphones swing over speakers and make a burst of feedback at each pass. The closest to SERSI.</p></div></li>
+          <li><span class="y">1986</span><div><h3>Very Nervous System <i>· David Rokeby</i></h3><p>A camera watches the room and a computer turns people's movement into sound.</p></div></li>
+          <li><span class="y">2001</span><div><h3>The Forty Part Motet <i>· Janet Cardiff</i></h3><p>Forty speakers, one singer each. What you hear depends on where you walk.</p></div></li>
+        </ul>
+        <p class="src">Sources: Wikipedia, RNZ Concert, Robert McLaughlin Gallery, PBS NewsHour</p>
+      </div>
+    </section>
+
+    <!-- 8 -->
+    <section class="sec" id="parts" data-label="Parts">
+      <div class="in two">
+        <figure class="marked">
+          <img src="projects/sersi/08-parts-cutout.webp" width="1354" height="1066" loading="lazy" alt="SERSI from the front: the platform, three towers and the ball">
+          <span class="pin" style="left:53.5%;top:9.5%" aria-hidden="true">1</span>
+          <span class="pin" style="left:56%;top:30%" aria-hidden="true">2</span>
+          <span class="pin" style="left:92.5%;top:52%" aria-hidden="true">3</span>
+          <span class="pin" style="left:62%;top:83%" aria-hidden="true">4</span>
+        </figure>
+        <div>
+          <h2>Parts</h2>
+          <ol class="legend">
+            <li><b>1</b><span><strong>Ultrasonic sensor.</strong> One in each tower, facing in towards the ball.</span></li>
+            <li><b>2</b><span><strong>Wooden ball.</strong> Hangs over the centre and swings as a pendulum.</span></li>
+            <li><b>3</b><span><strong>Speaker.</strong> One in each tower, facing out towards the listener.</span></li>
+            <li><b>4</b><span><strong>Electronics.</strong> Hidden between two foam board discs.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 -->
+    <section class="sec" id="plays" data-label="How it plays">
+      <div class="in two">
+        <figure class="marked">
+          <img src="projects/sersi/09-top-view.webp" width="1600" height="1077" loading="lazy" alt="SERSI from above on a wooden table, with three towers around a round platform">
+          <svg class="over" viewBox="0 0 1600 1077" aria-hidden="true">
+            <circle cx="900" cy="640" r="270"/>
+            <g class="n"><circle cx="1000" cy="80" r="34"/><text x="1000" y="82">1</text></g>
+            <g class="n"><circle cx="1440" cy="760" r="34"/><text x="1440" y="762">2</text></g>
+            <g class="n"><circle cx="120" cy="560" r="34"/><text x="120" y="562">3</text></g>
+          </svg>
+        </figure>
+        <div>
+          <h2>How it plays</h2>
+          <p>Push the ball and it swings around the platform. Each time it comes close to a tower, that tower plays its sound. One round gives three sounds. They repeat until the ball slows down.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="sec" id="distance" data-label="Distance decides the sound">
+      <div class="in">
+        <h2>Distance decides the sound</h2>
+        <p>The sensor sends a pulse and waits for the echo. The Arduino turns that time into centimetres.</p>
+        <div class="ruler" role="img" aria-label="From 0 to 20 centimetres the sound is on at 1000 hertz, from 20 to 30 centimetres nothing changes, beyond 30 centimetres the sound is off">
+          <div class="bar"><span class="on">Sound on · 1000 Hz</span><span class="hold">No change</span><span class="off">Sound off</span></div>
+          <div class="ticks"><span>0 cm</span><span>20 cm</span><span>30 cm →</span></div>
+        </div>
+        <p class="formula">Distance (cm) = echo time (µs) × 0.034 ÷ 2</p>
+        <p class="q">It is halved because the sound goes to the ball and back.</p>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="sec" id="circuit" data-label="Circuit">
+      <div class="in two">
+        <figure><img src="projects/sersi/11-circuit.webp" width="1600" height="1125" loading="lazy" alt="Circuit diagram: an Arduino Uno and a breadboard wired to three ultrasonic sensors and three speakers"></figure>
+        <div>
+          <h2>Circuit</h2>
+          <p>Each sensor has its own speaker. Sensors: pins 2, 3 and 4. Speakers: pins 8, 9 and 10. The sensors share a 5 V supply. All parts share one ground.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="sec" id="code" data-label="Code for one sensor">
+      <div class="in">
+        <h2>Code for one sensor</h2>
+        <p>This runs again and again while the Arduino is on. Sensor 1 is on pin 2 and its speaker is on pin 8.</p>
+<pre><code><span class="c">// send a pulse</span>
+pinMode(sigPin1, OUTPUT);
+digitalWrite(sigPin1, HIGH);
+delayMicroseconds(10);
+digitalWrite(sigPin1, LOW);
+
+<span class="c">// time the echo</span>
+pinMode(sigPin1, INPUT);
+duration1 = pulseIn(sigPin1, HIGH);
+distance1 = duration1 * 0.034 / 2;
+
+<span class="c">// play or stop</span>
+<span class="k">if</span> (distance1 &gt; 0 &amp;&amp; distance1 &lt; 20) {
+  tone(speakerPin1, 1000);
+} <span class="k">else if</span> (distance1 &gt; 30) {
+  noTone(speakerPin1);
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="sec" id="electronics" data-label="Electronics">
+      <div class="in two">
+        <figure><img src="projects/sersi/13-electronics.webp" width="1080" height="1220" loading="lazy" alt="The circuit laid out on a table: an Arduino, sensors, a speaker and wires"></figure>
+        <div>
+          <h2>Electronics</h2>
+          <p>The circuit was laid out on the table before it went inside the body.</p>
+          <p class="q">Arduino Uno, 3 ultrasonic sensors, 3 speakers, breadboard and jumper wires.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="sec" id="body" data-label="Body and ball">
+      <div class="in">
+        <h2>Body and ball</h2>
+        <div class="pair">
+          <figure><img src="projects/sersi/14-body.webp" width="1312" height="896" loading="lazy" alt="The foam board body: two round discs slotted into three towers"><figcaption>Foam board: two discs that slot into three towers</figcaption></figure>
+          <figure><img src="projects/sersi/14-ball.webp" width="1300" height="1204" loading="lazy" alt="The wooden ball hanging on a thread over the centre of the platform"><figcaption>A wooden ball hung over the centre on a thread</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="sec violet" id="final" data-label="Final prototype">
+      <div class="thread" id="thread" aria-hidden="true"><i></i></div>
+      <div class="in">
+        <h2>Final prototype</h2>
+        <figure id="finalfig"><img id="finalimg" src="projects/sersi/15-final-cutout.webp" width="1630" height="996" loading="lazy" alt="The finished SERSI: white foam board body with speakers in two towers, a sensor in the back tower and the wooden ball hanging over the centre"></figure>
+      </div>
+    </section>
+
+    <!-- 16 -->
+    <section class="sec orange" id="angles" data-label="Other angles">
+      <div class="in">
+        <h2>Other angles</h2>
+        <div class="angles">
+          <figure><img src="projects/sersi/16-side-cutout.webp" width="1366" height="1142" loading="lazy" alt="SERSI from the side, with the electronics visible between the two discs"></figure>
+          <figure><img src="projects/sersi/08-parts-cutout.webp" width="1354" height="1066" loading="lazy" alt="SERSI from the front"></figure>
+          <figure><img src="projects/sersi/16-top-cutout.webp" width="790" height="832" loading="lazy" alt="SERSI from above at an angle"></figure>
+        </div>
+        <p style="margin-top:22px">Speakers face outwards. Sensors face the ball.</p>
+      </div>
+    </section>
+
+    <!-- 17 -->
+    <section class="sec" id="room" data-label="Future scope">
+      <div class="in two">
+        <figure>
+          <video src="projects/sersi/17-sersi-room.mp4" poster="projects/sersi/17-sersi-room-poster.webp" autoplay muted loop playsinline width="1080" height="900" aria-label="Concept simulation of a room seen from above: a person walks and the nearest speakers on the walls light up"></video>
+          <figcaption>Concept simulation, seen from above</figcaption>
+        </figure>
+        <div>
+          <h2>Future scope: a whole room</h2>
+          <p>The same idea can be tried in a room, with sensors and speakers along the walls. A person takes the place of the ball. As they walk, the speakers closest to them play and the others go quiet.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 18 -->
+    <section class="thanks" id="thanks" data-label="Thank you">
+      <img src="projects/sersi/18-thank-you-art.webp" width="1920" height="1080" loading="lazy" alt="Glowing balls swinging in an arc">
+      <h2 class="ty">Thank you</h2>
+    </section>
+  </main>
+</div>
+<p class="endline"><span>© 2026 Vani Singh</span><a class="totop" href="work.html#ip"><span class="rb" aria-hidden="true"></span><span>Back to work</span></a></p>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/site.js" defer></script>
+<script>
+const $=id=>document.getElementById(id);
+/* left index, built from the sections */
+const secs=[...document.querySelectorAll('main > section')];
+const toc=$('toc');
+secs.forEach(s=>{const li=document.createElement('li');li.innerHTML=`<a href="#${s.id}">${s.dataset.label}</a>`;toc.appendChild(li);});
+const links=[...toc.querySelectorAll('a')];
+const spy=()=>{let cur=secs[0].id;const y=innerHeight*.35;
+  secs.forEach(s=>{if(s.getBoundingClientRect().top<y)cur=s.id;});
+  links.forEach(a=>{const on=a.hash==='#'+cur;a.setAttribute('aria-current',on?'true':'false');if(on&&matchMedia('(max-width:900px)').matches)a.scrollIntoView({inline:'center',block:'nearest'});});};
+addEventListener('scroll',spy,{passive:true});addEventListener('load',spy);spy();
+
+/* video with sound: plays only after a click; clicking again pauses */
+const v=$('playing'),pl=$('player');
+$('playbtn').addEventListener('click',()=>{v.muted=false;v.play();pl.classList.add('on');v.setAttribute('controls','');});
+v.addEventListener('ended',()=>{pl.classList.remove('on');v.removeAttribute('controls');});
+
+/* the thread: from the top of the violet section down to the top of the ball */
+const thread=$('thread'),fig=$('finalfig'),img=$('finalimg');
+const BALL={x:.525,y:.24};          /* top of the ball, as a share of the picture */
+function hang(){const sec=$('final').getBoundingClientRect(),r=img.getBoundingClientRect();if(!r.width)return;
+  const i=thread.querySelector('i');i.style.left=(r.left-sec.left+r.width*BALL.x)+'px';i.style.height=(r.top-sec.top+r.height*BALL.y)+'px';}
+img.addEventListener('load',hang);addEventListener('resize',hang);addEventListener('load',hang);hang();
+</script>
+</body>
+</html>

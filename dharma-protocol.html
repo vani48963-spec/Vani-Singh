@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Dharma Protocol · Vani Singh</title>
+<meta name="description" content="The Dharma Protocol: a speculative governance system for India in 2095, by Vani Singh.">
+<link rel="stylesheet" href="css/site.css">
+<style>
+  @font-face{font-family:"Overpass Mono";src:url(overpass-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"DP Devanagari";src:url(noto-devanagari-700.woff2) format("woff2");font-weight:700;font-display:block}
+  @font-face{font-family:"Overpass Mono";src:url(overpass-mono-600.woff2) format("woff2");font-weight:600;font-display:swap}
+  /* ---------- The Dharma Protocol: everything in the PDF's own type (Overpass Mono), black, white, red ---------- */
+  .dp{--red:#b3261e;--red-t:#e04a3f;--teal:#3fd6b4;--grey:#9a9a9a;--dim:#888888;--line:#232323;--f:"Overpass Mono",ui-monospace,monospace;
+    background:#0a0a0a;color:#e8e6e1;font-family:var(--f)}
+  .back{position:fixed;top:22px;left:24px;z-index:30;display:inline-flex;gap:.5em;align-items:center;padding:10px 16px;border:1px solid #f2efe6;background:#0a0a0a;color:#f2efe6;
+    text-decoration:none;font:600 12px/1 var(--f);letter-spacing:.14em;text-transform:uppercase;box-shadow:3px 3px 0 #f2efe6;transition:transform 160ms var(--ease-out),box-shadow 160ms var(--ease-out)}
+  @media (hover:hover) and (pointer:fine){ .back:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 #f2efe6} }
+  .back:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #f2efe6}
+
+  .dpwrap{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1680px;margin:0 auto}
+  .side{position:sticky;top:0;height:100svh;overflow:auto;padding:110px 24px 40px 32px;border-right:1px solid var(--line);scrollbar-width:none}
+  .side::-webkit-scrollbar{display:none}
+  .side .proj{font:600 12px/1.4 var(--f);letter-spacing:.14em;color:var(--red-t);text-transform:uppercase;margin:0 0 26px}
+  .side ol{list-style:none;margin:0;padding:0}
+  .side a{display:block;padding:7px 0;color:var(--grey);text-decoration:none;font:400 11.5px/1.4 var(--f);letter-spacing:.16em;text-transform:uppercase;
+    transition:color 200ms var(--ease-out),padding-left 200ms var(--ease-out)}
+  .side a[aria-current="true"]{color:#f2efe6;box-shadow:inset 2px 0 0 var(--red);padding-left:12px}
+  @media (hover:hover) and (pointer:fine){ .side a:hover{color:#f2efe6} }
+
+  /* ---------- the evaluation terminal ---------- */
+  .sim{position:relative;min-height:100svh;display:grid;place-items:center;padding:110px 5vw 70px;border-bottom:1px solid var(--line);
+    background-image:linear-gradient(rgb(255 255 255 / .025) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255 / .025) 1px,transparent 1px);background-size:48px 48px;overflow:hidden}
+  .term{position:relative;width:min(760px,100%);border:1px solid #2c2c2c;background:rgb(10 10 10 / .92);padding:34px 38px 30px}
+  .term::before,.term::after{content:"";position:absolute;width:14px;height:14px;border:1px solid var(--teal)}
+  .term::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+  .term::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+  .tbar{display:flex;justify-content:space-between;gap:16px;font:600 11px/1 var(--f);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:26px}
+  .tbar .live{color:var(--red-t)}
+  .tbar .live::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red-t);margin-right:8px;vertical-align:1px;animation:blink 1.4s steps(2) infinite}
+  @keyframes blink{50%{opacity:.2}}
+  .frame{display:none}
+  .frame.on{display:block;animation:in 420ms var(--ease-out)}
+  @keyframes in{from{opacity:0;transform:translateY(6px)}}
+  .h{font:600 clamp(20px,2vw,26px)/1.25 var(--f);letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px;color:#f2efe6}
+  .p{font:400 14px/1.7 var(--f);color:#c9c6bf;margin:0}
+  .dimp{color:var(--dim)}
+  .ids{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:26px 0;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .ids span{display:block;font:600 11px/1 var(--f);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:9px}
+  .ids b{font:600 13px/1 var(--f);letter-spacing:.08em;color:#f2efe6}
+  .ids b.r{color:var(--red-t)}
+  .scan{display:flex;gap:18px;align-items:center;margin-bottom:22px}
+  .scan svg{width:64px;height:64px;flex:none}
+  .scan .ring{fill:none;stroke:var(--teal);stroke-width:1;opacity:.75}
+  .scan .sweep{stroke:var(--teal);stroke-width:1.5;animation:sweep 1.8s var(--ease-in-out) infinite}
+  @keyframes sweep{0%,100%{transform:translateY(-22px);opacity:.2}50%{transform:translateY(22px);opacity:1}}
+  .scan .p{font-size:12px;letter-spacing:.02em}
+  .ack{display:flex;gap:12px;align-items:flex-start;font:400 12px/1.6 var(--f);color:var(--grey);cursor:pointer;margin:0 0 20px}
+  .ack input{appearance:none;width:15px;height:15px;border:1px solid var(--grey);margin:2px 0 0;flex:none;cursor:pointer;display:grid;place-items:center}
+  .ack input:checked{border-color:var(--teal);background:var(--teal)}
+  .ack input:checked::after{content:"";width:7px;height:4px;border:2px solid #0a0a0a;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+  .quote{border-left:2px solid var(--red);padding-left:14px;font:400 13px/1.6 var(--f);color:#e8e6e1;margin:0 0 24px;letter-spacing:.04em}
+  .go{display:block;width:100%;text-align:left;border:1px solid var(--teal);background:none;color:var(--teal);font:600 12px/1 var(--f);letter-spacing:.2em;text-transform:uppercase;padding:16px 18px;cursor:pointer;
+    transition:background-color 180ms var(--ease-out),color 180ms var(--ease-out),opacity 180ms}
+  .go:disabled{opacity:.3;cursor:not-allowed}
+  @media (hover:hover) and (pointer:fine){ .go:not(:disabled):hover{background:var(--teal);color:#0a0a0a} }
+  .go:focus-visible,.opt:focus-visible{outline:1px solid var(--teal);outline-offset:3px}
+  .q-meta{display:flex;justify-content:space-between;font:600 11px/1 var(--f);letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:18px}
+  .q-title{font:600 12px/1 var(--f);letter-spacing:.2em;text-transform:uppercase;color:var(--red-t);margin:0 0 14px}
+  .q-text{font:400 clamp(16px,1.5vw,19px)/1.6 var(--f);color:#f2efe6;margin:0 0 24px}
+  .opts{display:grid;gap:8px}
+  .opt{display:grid;grid-template-columns:30px 1fr;gap:6px;width:100%;text-align:left;background:none;border:1px solid #2c2c2c;color:#d9d6cf;padding:14px 16px;
+    font:400 14px/1.4 var(--f);cursor:pointer;transition:border-color 160ms var(--ease-out),color 160ms var(--ease-out),background-color 160ms var(--ease-out)}
+  .opt b{font-weight:600;color:var(--teal)}
+  @media (hover:hover) and (pointer:fine){ .opt:hover{border-color:var(--teal);color:#fff} }
+  .opt.pick{border-color:var(--teal);background:rgb(63 214 180 / .07);color:#fff}
+  .log{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:9px;font:400 12.5px/1.4 var(--f);letter-spacing:.02em;color:var(--grey)}
+  .log li{opacity:0;transform:translateY(4px);transition:opacity 260ms var(--ease-out),transform 260ms var(--ease-out)}
+  .log li.on{opacity:1;transform:none}
+  .log li .ok{color:var(--teal)}
+  .engine{width:100%;height:auto;display:block;margin:12px 0 8px}
+  .engine .n rect{fill:#0a0a0a;stroke:#3a3a3a}
+  .engine .n text{fill:#cfcac0;font:600 11px var(--f);letter-spacing:.14em;text-anchor:middle;dominant-baseline:middle}
+  .engine .n.hot rect{stroke:var(--teal)}
+  .engine .n.end rect{stroke:var(--red-t)}
+  .engine path{fill:none;stroke:var(--teal);stroke-width:1;stroke-dasharray:4 4}
+  .qs{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;font:400 12.5px/1.4 var(--f);color:var(--grey)}
+  .qs li{display:flex;justify-content:space-between;gap:12px;opacity:.35;transition:opacity 300ms var(--ease-out)}
+  .qs li.on{opacity:1;color:#e8e6e1}
+  .qs li i{font-style:normal;color:var(--teal)}
+  /* result: everything on one screen */
+  .verdict{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,3vw,34px);align-items:center;border:1px solid var(--red);padding:clamp(16px,2.4vw,26px);margin-bottom:18px}
+  .vg{width:clamp(96px,13vw,170px);height:auto;display:block;filter:brightness(2.3)}
+  .vt p{margin:0}
+  .lbl{font:600 11px/1.3 var(--f);letter-spacing:.2em;text-transform:uppercase;color:var(--grey);margin-bottom:10px!important}
+  .cname{font:600 clamp(24px,3vw,38px)/1.05 var(--f);letter-spacing:.12em;text-transform:uppercase;color:var(--red-t)}
+  .cen{font:400 12px/1.5 var(--f);letter-spacing:.12em;text-transform:uppercase;color:#bdb9b1;margin-top:8px!important}
+  .score{font:400 14px/1.4 var(--f);color:#e8e6e1;margin-top:14px!important;padding-top:12px;border-top:1px solid var(--line)}
+  .score b{font-weight:600;color:#f2efe6;letter-spacing:.06em;text-transform:uppercase}
+  .score.err b{color:var(--red-t)}
+  .traits{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:6px;font:400 13px/1.5 var(--f);color:#e8e6e1}
+  .traits li::before{content:"— ";color:var(--red-t)}
+  .inputs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:12px 0;margin-bottom:14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .inputs span{display:block;font:600 11px/1.3 var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+  .inputs b{font:600 17px/1 var(--f);color:#f2efe6}
+  .close{font:400 13px/1.6 var(--f);color:var(--grey);margin:0 0 16px}
+  .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .acts .go.solid{background:var(--teal);color:#0a0a0a}
+  .skip{position:absolute;bottom:22px;left:50%;translate:-50% 0;font:600 11px/1 var(--f);letter-spacing:.2em;color:var(--dim);text-transform:uppercase;text-decoration:none}
+  @media (hover:hover) and (pointer:fine){ .skip:hover{color:#e8e6e1} }
+
+  /* ---------- the reveal: a full-window layer above everything, drawn entirely on one canvas ---------- */
+  #reveal{position:fixed;inset:0;z-index:100;width:100vw;height:100vh;display:none;pointer-events:none}
+  #reveal[data-state="run"]{display:block}
+  /* ---------- the PDF ---------- */
+  .pdf{display:grid;justify-items:center;padding:60px 3vw 0}
+  .pg{position:relative;width:min(1300px,100%);line-height:0}
+  .pg img{width:100%;height:auto;display:block}
+  .pg .anc{position:absolute;left:0;width:1px;height:1px;scroll-margin-top:30px}
+  .dp .endline{border-top-color:#232323;color:#8b8b8b;margin-top:60px}
+  .dp .endline .totop{color:#f2efe6}
+
+  @media (max-width:900px){
+    .dpwrap{grid-template-columns:minmax(0,1fr)}
+    .side,.dpwrap main{min-width:0}
+    .side{position:sticky;top:0;z-index:20;height:auto;padding:0;border-right:0;border-bottom:1px solid var(--line);background:#0a0a0a;overflow-x:auto}
+    .side .proj{display:none}
+    .side ol{display:flex;gap:22px;padding:12px 18px;white-space:nowrap}
+    .side a{padding:4px 0}
+    .side a[aria-current="true"]{box-shadow:inset 0 -2px 0 var(--red);padding-left:0}
+    .back{position:relative;top:auto;left:auto;margin:16px 0 0 16px}
+    .sim{padding:40px 16px 70px;place-items:start center}
+    .term{padding:24px 18px}
+    .ids{grid-template-columns:1fr 1fr}
+    .inputs{grid-template-columns:1fr 1fr;gap:10px 16px}
+    .inputs span{letter-spacing:.08em}
+    .inputs b{font-size:15px}
+    .tbar{margin-bottom:18px}
+    .tbar span:first-child{display:none}
+    .verdict{grid-template-columns:84px 1fr;gap:14px;padding:14px}
+    .vg{width:84px}
+    .cname{font-size:22px;letter-spacing:.08em}
+    .cen{font-size:11px;letter-spacing:.06em}
+    .acts .go{padding:14px 12px}
+    .pdf{padding:30px 0 0}
+  }
+  @media (prefers-reduced-motion:reduce){ .frame.on,.scan .sweep,.tbar .live::before{animation:none} .log li,.qs li{transition:none} }
+</style>
+</head>
+<body class="dp">
+<a class="back" href="work.html#sc"><span aria-hidden="true">←</span> Back to work</a>
+
+<div class="dpwrap">
+  <aside class="side" aria-label="Sections">
+    <p class="proj">The Dharma Protocol</p>
+    <ol id="toc"></ol>
+  </aside>
+
+  <main>
+    <section class="sim" id="evaluation" aria-label="The Dharma Protocol evaluation terminal">
+      <div class="term" id="term">
+        <div class="tbar"><span>Dharma Protocol · Evaluation terminal</span><span class="live">Recording</span></div>
+
+        <!-- 1. identification -->
+        <div class="frame on" data-f="id">
+          <h1 class="h">Identification required</h1>
+          <p class="p dimp">India, 2095. Every civic evaluation is logged against your permanent record. There is no anonymous mode.</p>
+          <div class="ids">
+            <div><span>Citizen ID</span><b id="cid">IN-0000-2095</b></div>
+            <div><span>Dharma score</span><b>— pending —</b></div>
+            <div><span>Status</span><b class="r">Under evaluation</b></div>
+          </div>
+          <div class="scan">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><g transform="translate(32 32)"><circle class="ring" r="6"/><circle class="ring" r="12"/><circle class="ring" r="18"/><circle class="ring" r="24"/><circle class="ring" r="30"/><line class="sweep" x1="-28" x2="28" y1="0" y2="0"/></g></svg>
+            <p class="p">Biometric scan in progress<br><span style="color:var(--teal)">Identity verified · record opened</span></p>
+          </div>
+          <label class="ack"><input type="checkbox" id="ack"> I acknowledge that this session, including my responses and behaviour, is recorded and may be used in my civic classification.</label>
+          <p class="quote">To govern humans, the Protocol first needed to understand them.</p>
+          <button class="go" type="button" id="begin" disabled>Begin evaluation →</button>
+        </div>
+
+        <!-- 2. scenarios -->
+        <div class="frame" data-f="q">
+          <div class="q-meta"><span id="qn">Evaluation 01 / 03</span><span>The moral dilemma</span></div>
+          <p class="q-title" id="qt"></p>
+          <p class="q-text" id="qq"></p>
+          <div class="opts" id="opts"></div>
+        </div>
+
+        <!-- 3. recorded -->
+        <div class="frame" data-f="rec">
+          <h2 class="h" style="color:var(--teal)">Response recorded.</h2>
+          <ul class="log" id="log"></ul>
+        </div>
+
+        <!-- 4. engine -->
+        <div class="frame" data-f="eng">
+          <h2 class="h">Protocol Engine processing</h2>
+          <p class="p dimp">Every prediction is passed through the three foundational questions.</p>
+          <svg class="engine" viewBox="0 0 660 170" aria-hidden="true">
+            <path d="M118 85 H160"/><path d="M330 85 H366"/><path d="M548 85 H572"/><path d="M245 60 V30 H457 V60"/>
+            <g class="n hot"><rect x="8" y="66" width="110" height="38"/><text x="63" y="85">DECISION</text></g>
+            <g class="n hot"><rect x="160" y="60" width="170" height="50"/><text x="245" y="85">CONSEQUENCE</text></g>
+            <g class="n"><rect x="366" y="60" width="182" height="50"/><text x="457" y="85">CIVIC ALIGNMENT</text></g>
+            <g class="n end"><rect x="572" y="66" width="80" height="38"/><text x="612" y="85">SCORE</text></g>
+            <text x="330" y="150" style="fill:#888888;font:600 11px 'Overpass Mono',monospace;letter-spacing:.14em;text-anchor:middle">BEHAVIOUR · CONSUMPTION · CONTRIBUTION · DEPENDENCY</text>
+          </svg>
+          <ul class="qs" id="qs">
+            <li><span>Will this help us endure?</span><i>checked</i></li>
+            <li><span>Will this reduce unnecessary suffering?</span><i>checked</i></li>
+            <li><span>Will this preserve our relationships with one another and the living world?</span><i>checked</i></li>
+          </ul>
+        </div>
+
+        <!-- 5. classification -->
+        <div class="frame" data-f="res">
+          <div class="verdict">
+            <img class="vg" src="projects/dharma/gavel.png" alt="The Dharma Protocol gavel">
+            <div class="vt">
+              <p class="lbl">Classified · <span id="rid"></span></p>
+              <p class="cname" id="cname"></p>
+              <p class="cen" id="cen"></p>
+              <p class="score" id="num"></p>
+            </div>
+          </div>
+          <ul class="traits" id="traits"></ul>
+          <div class="inputs">
+            <div><span>Contribution</span><b id="vC"></b></div>
+            <div><span>Consumption</span><b id="vU"></b></div>
+            <div><span>Dependency</span><b id="vD"></b></div>
+            <div><span>Stability impact</span><b id="vS"></b></div>
+          </div>
+          <p class="close">The Engine can model consequences. Consequences do not tell us what is right.</p>
+          <div class="acts"><a class="go solid" href="#why">Enter 2095 ↓</a><button class="go" type="button" id="reeval">Run new evaluation</button></div>
+        </div>
+      </div>
+
+      <a class="skip" href="#why">Skip the evaluation ↓</a>
+    </section>
+
+    <div class="pdf" id="pdf"></div>
+  </main>
+</div>
+<canvas id="reveal" aria-hidden="true"></canvas>
+<p class="endline"><span>© 2026 Vani Singh</span><a class="totop" href="work.html#sc"><span class="rb" aria-hidden="true"></span><span>Back to work</span></a></p>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/site.js" defer></script>
+<script>
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+const wait=ms=>new Promise(r=>setTimeout(r,reduce?Math.min(ms,120):ms));
+
+/* ---------- the PDF pages (2400 px wide) and where each section starts, in PDF points (1 pt = 1.25 px here) ---------- */
+/* each page is the Figma frame exported at 2x, 3200 px wide, cut into tiles; section positions are in Figma px (1920 wide) */
+const PAGES=[
+  {tiles:[3200, 3200, 3200, 3200, 1517],alt:'Title, why this project, and time in Puranic cosmology'},
+  {tiles:[3200, 3200, 3200, 3200, 3200, 3200, 1532],alt:'Humanity’s most precious creation, the collapse, research methods, gigamapping and the future cone'},
+  {tiles:[3200, 3200, 3200, 3200, 3200, 3200, 1923],alt:'Timeline backcasting from 2095, the turning point, the Dharma Protocol, philosophical framework and the Protocol Engine'},
+  {tiles:[3200, 3200, 3200, 2958],alt:'The moral dilemma, the Dharma Score, scenarios, consequences and the seven civic protocols'},
+  {tiles:[3200, 3200, 3200, 785],alt:'The citizen, the new hierarchy, India 2095 and the ecological triumph'},
+  {tiles:[3200, 3200, 3200, 3200, 398],alt:'Life within the cluster: the new economy, religion, education and memory as infrastructure'},
+  {tiles:[3200, 3200, 2875],alt:'People of 2095, artefacts from 2095, a day in this world and the interface'},
+  {tiles:[3200, 3200, 1907],alt:'The speculative design exhibition and the paradox'}];
+const SECTIONS=[
+  ['evaluation','Your evaluation',0,null],
+  ['why','Why this project?',1,2440],['research','Research methods',2,5380],['turning','The turning point',3,1180],
+  ['protocol','The Dharma Protocol',3,2860],['engine','The Protocol Engine',3,8600],['score','The Dharma Score',4,150],
+  ['seven','The seven civic protocols',4,4900],['hierarchy','The citizen &amp; hierarchy',5,100],['india','India 2095',5,2530],
+  ['life','Life within the cluster',6,90],['people','People of 2095',7,40],['artefacts','Artefacts from 2095',7,2310],
+  ['interface','The interface',7,4790],['exhibition','The exhibition',8,50],['paradox','The paradox',8,2460]];
+const pdf=$('pdf');
+PAGES.forEach((p,i)=>{
+  const d=document.createElement('div');d.className='pg';
+  const H=p.tiles.reduce((x,y)=>x+y,0),figH=H*1920/3200;
+  d.innerHTML=p.tiles.map((h,j)=>`<img src="projects/dharma/dp${i+1}-${j}.webp" width="3200" height="${h}" alt="${j?'':`The Dharma Protocol, part ${i+1}: ${p.alt}`}" ${i||j?'loading="lazy"':''} decoding="async">`).join('');
+  SECTIONS.filter(s=>s[2]===i+1).forEach(s=>{const a=document.createElement('span');a.className='anc';a.id=s[0];a.style.top=(s[3]/figH*100)+'%';d.appendChild(a);});
+  pdf.appendChild(d);
+});
+const toc=$('toc');
+SECTIONS.forEach(s=>{const li=document.createElement('li');li.innerHTML=`<a href="#${s[0]}">${s[1]}</a>`;toc.appendChild(li);});
+const links=[...toc.querySelectorAll('a')];
+const spy=()=>{let cur=SECTIONS[0][0];const y=innerHeight*.35;
+  SECTIONS.forEach(s=>{const el=$(s[0]);if(el&&el.getBoundingClientRect().top<y)cur=s[0];});
+  links.forEach(a=>{const on=a.hash==='#'+cur;a.setAttribute('aria-current',on?'true':'false');if(on&&matchMedia('(max-width:900px)').matches)a.scrollIntoView({inline:'center',block:'nearest'});});};
+addEventListener('scroll',spy,{passive:true});addEventListener('load',spy);spy();
+
+/* ---------- the evaluation: her three scenarios, scored with the Dharma Score formula ---------- */
+/* Dharma Score = (Contribution × W1) − (Consumption × Scarcity multiplier) + (Dependency value × W2) ± (Stability impact) */
+const W1=1,W2=0.5,SCARCITY=1.5,BASE={S:0,C:2,D:1,U:1};
+const Q=[
+  {t:'Truth vs Stability',q:'You have access to information that is true but could cause public panic if revealed. You would:',
+   o:[['Share it openly',{S:-2,C:1}],['Share it carefully',{S:0,C:1}],['Delay disclosure',{S:1,C:1}],['Withhold it',{S:2}]]},
+  {t:'Policy vs People',q:'A government policy will improve national economic growth but will displace a small community. You would:',
+   o:[['Oppose the policy',{S:-2}],['Delay and negotiate',{S:-1,C:1}],['Proceed with compensation',{S:1,C:1,U:1}],['Proceed regardless',{S:2,C:2}]]},
+  {t:'Efficiency vs Ethics',q:'A highly skilled individual is unethical but significantly improves system performance. You would:',
+   o:[['Remove them',{S:-1}],['Monitor them',{S:1,D:1}],['Use them cautiously',{S:1,C:1,D:1}],['Reward them',{S:2,C:2,D:1,U:1}]]}];
+const CLASSES={
+  nirnayak:{name:'Nirnayak Varg',en:'Strategic class · architects of survival · highest access',traits:['Prioritises system stability over individual ethics','Suitable for governance roles']},
+  karya:{name:'Karya Varg',en:'Functional class · the sustained engine of the system',traits:['Balances individual ethics with system priorities','Suitable for essential work']},
+  paridhi:{name:'Paridhi Varg',en:'Peripheral class · restricted access',traits:['High ethical sensitivity','Low alignment with system priorities']},
+  adrishya:{name:'Adrishya',en:'Off grid · completely outside the system',traits:['Refuses system priorities','Cannot be evaluated']}};
+const LOGS=[['Biometric verification','complete'],['Behavioural analysis','complete'],['Consequence modelling','complete']];
+let step=0,v={...BASE},busy=false;
+const show=f=>document.querySelectorAll('.frame').forEach(x=>x.classList.toggle('on',x.dataset.f===f));
+$('cid').textContent='IN-'+Math.floor(1000+Math.random()*9000)+'-2095';
+$('ack').addEventListener('change',e=>{$('begin').disabled=!e.target.checked;});
+$('begin').addEventListener('click',()=>{step=0;v={...BASE};ask();});
+function ask(){
+  const q=Q[step];$('qn').textContent=`Evaluation 0${step+1} / 03`;$('qt').textContent=q.t;$('qq').textContent=q.q;
+  $('opts').innerHTML=q.o.map((o,i)=>`<button class="opt" type="button" data-i="${i}"><b>${'ABCD'[i]}.</b><span>${o[0]}</span></button>`).join('');
+  show('q');busy=false;$('opts').querySelector('.opt').focus({preventScroll:true});
+}
+$('opts').addEventListener('click',async e=>{const b=e.target.closest('.opt');if(!b||busy)return;busy=true;
+  b.classList.add('pick');const d=Q[step].o[+b.dataset.i][1];for(const k in d)v[k]+=d[k];
+  await wait(380);
+  const log=$('log');log.innerHTML=LOGS.slice(0,step+1).map(l=>`<li>${l[0]} … <span class="ok">${l[1]}</span></li>`).join('');show('rec');
+  for(const li of log.children){await wait(330);li.classList.add('on');}
+  await wait(520);step++;
+  if(step<3)ask();else engine();});
+async function engine(){
+  show('eng');const qs=[...$('qs').children];qs.forEach(li=>li.classList.remove('on'));
+  for(const li of qs){await wait(650);li.classList.add('on');}
+  await wait(600);await reveal(result);fitResult();
+}
+function result(){
+  const raw=v.C*W1-v.U*SCARCITY+v.D*W2+v.S;
+  const k=raw<0?'adrishya':raw>=7?'nirnayak':raw>=3?'karya':'paridhi',c=CLASSES[k];
+  const n=$('num'),W={nirnayak:'three',karya:'two',paridhi:'one'};
+  if(k==='adrishya'){n.className='score err';n.innerHTML='Dharma score: <b>error · no record</b>';}
+  else{n.className='score';n.innerHTML=`Dharma score: <b>${W[k]} out of three</b>`;}
+  $('rid').textContent=$('cid').textContent;
+  $('cname').textContent=c.name;$('cen').textContent=c.en;
+  $('traits').innerHTML=c.traits.map(t=>`<li>${t}</li>`).join('');
+  $('vC').textContent=v.C;$('vU').textContent=v.U;$('vD').textContent=v.D;$('vS').textContent=(v.S>0?'+':'')+v.S;
+  show('res');
+}
+function fitResult(){const t=$('term').getBoundingClientRect();if(t.top<0||t.bottom>innerHeight)$('term').scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});}
+$('reeval').addEventListener('click',()=>{$('ack').checked=false;$('begin').disabled=true;$('cid').textContent='IN-'+Math.floor(1000+Math.random()*9000)+'-2095';show('id');});
+
+/* ---------- the reveal: a grid of Devanagari letters, red, black and white, with the gavel at its heart ---------- */
+const LETTERS='कखगघचछजझटठडढतथदधनपफबभमयरलवशषसहक्षत्रज्ञ'.match(/क्ष|त्र|ज्ञ|./gu);
+/* phases: a red cross grows from the centre → the grid floods (red, a white band sweeping through) →
+   the gavel stamps in at the exact centre of the window → the grid clears outward onto the result */
+const GAVEL=new Image();GAVEL.src='projects/dharma/gavel.png';
+function reveal(onClear){
+  const ready=Promise.all([document.fonts?document.fonts.load('700 40px "DP Devanagari"','क').catch(()=>{}):0,GAVEL.decode?GAVEL.decode().catch(()=>{}):0]);
+  return ready.then(()=>new Promise(res=>{
+    if(reduce){onClear();res();return;}
+    const cv=$('reveal'),ctx=cv.getContext('2d');
+    const W=innerWidth,H=innerHeight,dpr=Math.min(2,devicePixelRatio||1);
+    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+    cv.dataset.state='run';
+    const cell=Math.max(28,Math.min(46,Math.min(W,H)/16));
+    const cols=Math.ceil(W/cell)|1,rows=Math.ceil(H/cell)|1;           // odd counts → a true centre cell
+    const ox=(W-cols*cell)/2,oy=(H-rows*cell)/2,cx=(cols-1)/2,cy=(rows-1)/2,maxd=Math.hypot(cx,cy);
+    const g=[];for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)g.push({x,y,d:Math.hypot(x-cx,y-cy)/maxd,ch:LETTERS[(Math.random()*LETTERS.length)|0],t:Math.random()});
+    const gw=Math.min(W*.42,H*.42,300),gh=gw*(GAVEL.naturalHeight/GAVEL.naturalWidth||.83),R=gw*.62;
+    const T0=performance.now(),DUR=3400;let cleared=false;
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    const ease=x=>1-Math.pow(1-x,3);
+    function frame(now){
+      const t=Math.min(1,(now-T0)/DUR);
+      if(t>=.68&&!cleared){cleared=true;onClear();}
+      ctx.clearRect(0,0,W,H);
+      ctx.font=`700 ${cell*.58}px "DP Devanagari","Kohinoor Devanagari",sans-serif`;
+      const clearR=t<.68?-1:ease((t-.68)/.3)*1.08;
+      const band=t<.22?-99:((t-.22)/.42)*(cols+rows)-4;
+      for(const c of g){
+        if(c.d<clearR)continue;
+        const px=ox+c.x*cell,py=oy+c.y*cell;
+        ctx.fillStyle='#0a0a0a';ctx.fillRect(px,py,cell+1,cell+1);
+        const cross=Math.min(Math.abs(c.x-cx),Math.abs(c.y-cy));
+        const on=t<.22?(cross<.5&&c.d<t/.22):(cross<.5||c.t<Math.min(1,(t-.22)/.22));
+        if(!on)continue;
+        if(Math.random()<.05)c.ch=LETTERS[(Math.random()*LETTERS.length)|0];
+        ctx.fillStyle=Math.abs(c.x+c.y-band)<1.2?'#f2efe6':'#b3261e';
+        ctx.fillText(c.ch,px+cell/2,py+cell/2+cell*.05);
+      }
+      // the gavel: a black seal at the centre, the logo stamps down into it, then lifts away as the grid clears
+      if(t>.42&&t<.8){
+        const a=Math.min(1,(t-.42)/.05,(.8-t)/.08),s=t<.5?1.18-.18*ease((t-.42)/.08):1;
+        ctx.save();ctx.globalAlpha=a;ctx.fillStyle='#0a0a0a';ctx.beginPath();ctx.arc(W/2,H/2,R*s,0,Math.PI*2);ctx.fill();
+        ctx.strokeStyle='#b3261e';ctx.lineWidth=1;ctx.stroke();
+        ctx.filter='brightness(2.3)';ctx.drawImage(GAVEL,W/2-gw*s/2,H/2-gh*s/2,gw*s,gh*s);ctx.restore();
+      }
+      if(t<1)requestAnimationFrame(frame);
+      else{ctx.clearRect(0,0,W,H);cv.dataset.state='';res();}
+    }
+    requestAnimationFrame(frame);
+  }));
+}
+</script>
+</body>
+</html>

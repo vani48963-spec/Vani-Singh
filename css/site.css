@@ -433,3 +433,120 @@
   /* plain tiles that finish the row above the pinned row; one has slipped a little */
   .tile.fill{pointer-events:none}
   .tile.fill.tilt{transform:rotate(4deg) translate(2px,4px);box-shadow:2px 5px 8px rgb(21 21 21 / .12)}
+
+  /* ---------- About: centred intro (photo in a dark disc, like the hole), bio, then the lists ---------- */
+  .ahero2{display:grid;justify-items:center;text-align:center;padding-top:max(110px,calc(170 * var(--u)))}
+  .ahero2 .disc{width:clamp(200px,calc(380 * var(--u)),380px);aspect-ratio:1;border-radius:50%;background:#1d1d1b;overflow:hidden;display:grid;place-items:end center}
+  .ahero2 .disc img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+  .ahero2 .hi{font-weight:400;font-size:clamp(28px,calc(46 * var(--u)),46px);line-height:1.15;margin:max(26px,calc(40 * var(--u))) 0 0}
+  .ahero2 .bio{text-align:left;max-width:640px;margin-top:max(30px,calc(48 * var(--u)));font-size:clamp(16px,calc(19 * var(--u)),19px);line-height:1.6}
+  .ahero2 .bio p{margin:0 0 1em}
+  .skills h3{font:600 12px/1 'Kode Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:#6d6a63;margin:max(18px,calc(26 * var(--u))) 0 max(10px,calc(14 * var(--u)))}
+  .skills h3:first-child{margin-top:0}
+  .chips.tools li{background:#fff}
+  @media (hover:hover) and (pointer:fine){ .chips.tools li:hover{background:var(--c)} }
+  .aboutpage .acol{max-width:min(800px,calc(100% - 36px));margin-left:auto;margin-right:auto}
+  .aboutpage .rows li{grid-template-columns:clamp(96px,calc(170 * var(--u)),170px) 1fr}
+  @media (max-width:599px){ .aboutpage .rows li{grid-template-columns:1fr} }
+  .aboutpage .acol{max-width:min(700px,calc(100% - 36px))}
+  .ahero2 .bio{max-width:none;width:100%}
+
+  .ahero2 .disc{background:none;border-radius:0;overflow:visible}
+  .ahero2 .disc img{object-fit:contain}
+
+  /* her Figma tweak: smaller disc, wider justified bio at 20px */
+  .ahero2 .disc{width:clamp(200px,calc(284 * var(--u)),284px)}
+  .ahero2 .bio{width:min(830px,calc(100vw - 36px));max-width:none;font-size:20px;line-height:1.5;text-align:justify;hyphens:auto;-webkit-hyphens:auto;justify-self:center}
+  @media (max-width:599px){ .ahero2 .bio{font-size:17px;text-align:left;hyphens:manual} }
+  .rows small a{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+  .aboutpage .ahero2{max-width:min(830px,calc(100% - 36px))}
+  .ahero2 .bio{width:100%}
+  .ahero2 .bio{hyphens:manual;-webkit-hyphens:manual}
+
+  /* ---------- Work page: the Archives sit in the charcoal section (same colour and curved top as the footer) ---------- */
+  .charcoal{position:relative;background:#2b2a28;color:#f2efe6;margin-top:max(140px,calc(380 * var(--u)));padding-top:max(60px,calc(120 * var(--u)))}
+  .charcoal .archive{margin-top:0}
+  .charcoal .ablock{background:#f2efe6;color:#151515}
+  .charcoal .wt .pin{background:#f2efe6;box-shadow:none}
+  .charcoal .wt{filter:drop-shadow(2px 4px 4px rgb(0 0 0 / .35))}
+  .charcoal .tile.pic{box-shadow:none}
+  .charcoal .endline{border-top-color:#55524b;color:#b9b4a8}
+  .charcoal .endline .totop{color:#f2efe6}
+  .charcoal .endline .rb{filter:none}
+  /* About: bigger photo, sitting higher */
+  .ahero2{padding-top:max(96px,calc(120 * var(--u)))}
+  .ahero2 .disc{width:clamp(230px,calc(360 * var(--u)),360px)}
+  .aboutpage{padding-top:0}
+  .aboutpage .ahero2{margin-top:0;padding-top:clamp(110px,calc(150 * var(--u)),150px)}
+  .ahero2 .disc{width:clamp(240px,calc(460 * var(--u)),360px)}
+  .aboutpage .ahero2{padding-top:clamp(170px,calc(230 * var(--u)),230px)}
+  /* footer headline: the question big, the answer smaller underneath */
+  .foot h2{font-size:max(36px,calc(104 * var(--u)))}
+  .foot h2 .say{display:block;font-size:.42em;margin-top:.35em;letter-spacing:0;color:#d8d3c6}
+  @media (max-width:599px){ .foot h2{font-size:38px} .foot h2 .say{font-size:22px} }
+  .foot h2{font-size:max(34px,calc(90 * var(--u)))}
+  .foot h2 .say{font-size:.6em;margin-top:.3em}
+  @media (max-width:599px){ .foot h2{font-size:34px} .foot h2 .say{font-size:24px} }
+
+  /* ---------- Contact: her quote as the headline, then one clear way to reach her ---------- */
+  .contactpage2{min-height:calc(100svh - 80px);display:grid;justify-items:center;align-content:center;text-align:center;
+    padding:max(130px,calc(170 * var(--u))) 18px max(60px,calc(90 * var(--u)));max-width:1100px;margin:0 auto}
+  .quote{margin:0}
+  .quote blockquote{margin:0}
+  .quote p{margin:0;font-size:clamp(32px,calc(76 * var(--u)),76px);line-height:1.12;letter-spacing:-.01em;max-width:16ch;text-wrap:balance}
+  .quote figcaption{margin-top:max(16px,calc(24 * var(--u)));font:600 max(12px,calc(15 * var(--u)))/1 "Kode Mono",ui-monospace,monospace;color:var(--ink-soft)}
+  .bridge{margin:max(44px,calc(72 * var(--u))) 0 max(14px,calc(20 * var(--u)));font-size:clamp(17px,calc(22 * var(--u)),22px);color:#3d3b37}
+  .mail.mail-light{color:var(--ink);border-bottom-color:var(--ink)}
+  .mail.mail-light small{color:var(--ink-soft)}
+  @media (hover:hover) and (pointer:fine){ .mail.mail-light:hover small{color:var(--ink)} }
+  .open{margin-top:max(40px,calc(60 * var(--u)))}
+  .olabel{margin:0 0 12px;font:600 max(11px,calc(13 * var(--u)))/1 "Kode Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft)}
+  .open .chips{justify-content:center}
+  .clinks{list-style:none;margin:max(36px,calc(52 * var(--u))) 0 0;padding:0;display:flex;gap:max(18px,calc(30 * var(--u)));flex-wrap:wrap;justify-content:center}
+  .clinks a{color:var(--ink);text-decoration:none;font-size:clamp(16px,calc(20 * var(--u)),20px);border-bottom:1px solid transparent}
+  @media (hover:hover) and (pointer:fine){ .clinks a:hover{border-bottom-color:var(--ink)} }
+  .where{margin:max(18px,calc(26 * var(--u))) 0 0;font:600 max(11px,calc(13 * var(--u)))/1 "Kode Mono",ui-monospace,monospace;color:var(--ink-soft)}
+  .mail.mail-light{margin-top:0;border-bottom:1px solid var(--ink)}
+  .contactpage2 .copied{min-height:1.2em;margin:8px 0 0;font:600 12px/1 "Kode Mono",monospace;color:var(--ink-soft)}
+  @media (max-width:599px){ .mail.mail-light{font-size:21px} }
+  .quote p{max-width:22ch}
+  .contactpage2{padding-top:max(150px,calc(230 * var(--u)))}
+  @media (max-width:599px){ .quote p{font-size:30px;max-width:none} }
+  /* Contact: more air between the blocks */
+  .contactpage2{padding-top:max(140px,calc(200 * var(--u)))}
+  .quote figcaption{margin-top:max(22px,calc(34 * var(--u)))}
+  .bridge{margin-top:max(70px,calc(110 * var(--u)));margin-bottom:max(20px,calc(28 * var(--u)))}
+  .open{margin-top:max(64px,calc(100 * var(--u)))}
+  .olabel{margin-bottom:18px}
+  .clinks{margin-top:max(56px,calc(86 * var(--u)))}
+  .where{margin-top:max(26px,calc(38 * var(--u)))}
+  .contactpage2{padding-top:max(170px,calc(260 * var(--u)))}
+
+/* archives: project tiles link to their pages; a couple of picture tiles sit slightly askew */
+.tile.link{display:block;text-decoration:none;color:#151515}
+.tile.pic[style*="--tilt"]{transform:rotate(var(--tilt));box-shadow:2px 6px 10px rgb(0 0 0 / .22);z-index:1}
+.tile.pic img{object-position:50% 50%}
+
+/* archives: every tile rests as a pastel; hover, focus or tap shows the real picture and its name */
+.tile.pic.pastel{background:var(--c);overflow:hidden}
+.tile.pic.pastel img{opacity:0;transform:scale(1.04);transition:opacity 260ms var(--ease-out),transform 360ms var(--ease-out)}
+.tile.pic.pastel b{opacity:0;transform:translateY(6px)}
+@media (hover:hover) and (pointer:fine){ .tile.pic.pastel:hover img{opacity:1;transform:none} .tile.pic.pastel:hover b{opacity:1;transform:none} }
+.tile.pic.pastel:focus-visible img,.tile.pic.pastel.on img{opacity:1;transform:none}
+.tile.pic.pastel:focus-visible b,.tile.pic.pastel.on b{opacity:1;transform:none}
+.tile.pic.pastel{cursor:pointer}
+@media (prefers-reduced-motion:reduce){ .tile.pic.pastel img{transform:none;transition:opacity 120ms linear} }
+
+/* archives, take two: at rest the picture sits on the pastel as dark ink; hover shows the real colours */
+.tile.pic.pastel{isolation:isolate}
+.tile.pic.pastel img.ink{opacity:1;transform:none;mix-blend-mode:multiply;transition:opacity 260ms var(--ease-out)}
+.tile.pic.pastel img.real{opacity:0;z-index:1}
+@media (hover:hover) and (pointer:fine){ .tile.pic.pastel:hover img.ink{opacity:0} }
+.tile.pic.pastel:focus-visible img.ink,.tile.pic.pastel.on img.ink{opacity:0}
+.tile.pic.pastel b{z-index:2}
+@media (hover:hover) and (pointer:fine){ .tile.pic.pastel:hover img.real{opacity:1;transform:none} }
+.tile.pic.pastel:focus-visible img.real,.tile.pic.pastel.on img.real{opacity:1;transform:none}
+
+/* a card that has no page yet */
+.pcard a.fc:not([href]){cursor:default}
+.pcard .cs{position:absolute;left:5%;bottom:7%;background:#fff;border:1px solid #151515;padding:4px 8px;font:600 max(11px,calc(14 * var(--u)))/1 "Kode Mono",ui-monospace,monospace;color:#151515}

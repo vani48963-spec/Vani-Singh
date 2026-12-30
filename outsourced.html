@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outsourced (work in progress) · Vani Singh</title>
+<meta name="description" content="Outsourced: an ongoing M.Des thesis on cognitive offloading and a machine that asks who is doing the thinking. Phase 1 of 2.">
+<link rel="stylesheet" href="css/site.css">
+<style>
+  @font-face{font-family:"Manrope";src:url(manrope-500.woff2) format("woff2");font-weight:500;font-display:swap}
+  @font-face{font-family:"Manrope";src:url(manrope-700.woff2) format("woff2");font-weight:700;font-display:swap}
+  /* ---------- Outsourced: the thesis deck's own yellow, black and white ---------- */
+  .os{--y:#f8f160;--ink:#111;--grey:#555;--line:#e6e6e0;--f:"Manrope",system-ui,sans-serif;--m:"Kode Mono",ui-monospace,monospace;background:#fff;color:var(--ink)}
+  .back{position:fixed;top:22px;left:24px;z-index:30;display:inline-flex;gap:.5em;align-items:center;padding:10px 16px;border:1px solid var(--ink);background:#fff;color:var(--ink);
+    text-decoration:none;font:600 12px/1 var(--m);letter-spacing:.14em;text-transform:uppercase;box-shadow:3px 3px 0 var(--ink);transition:transform 160ms var(--ease-out),box-shadow 160ms var(--ease-out)}
+  @media (hover:hover) and (pointer:fine){ .back:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)} }
+  .back:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+
+  .oswrap{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1680px;margin:0 auto}
+  .side{position:sticky;top:0;height:100svh;overflow:auto;padding:110px 24px 40px 32px;border-right:1px solid var(--line);scrollbar-width:none}
+  .side::-webkit-scrollbar{display:none}
+  .side .proj{font:700 22px/1.2 var(--f);margin:0 0 8px}
+  .side .wip{display:inline-block;font:600 11px/1 var(--m);letter-spacing:.12em;text-transform:uppercase;background:var(--y);color:var(--ink);padding:6px 8px;margin:0 0 26px}
+  .side ol{list-style:none;margin:0;padding:0}
+  .side a{display:block;padding:7px 0;color:var(--grey);text-decoration:none;font:500 14px/1.35 var(--f);transition:color 200ms var(--ease-out),padding-left 200ms var(--ease-out)}
+  .side a[aria-current="true"]{color:var(--ink);box-shadow:inset 3px 0 0 var(--y);padding-left:12px;font-weight:700}
+  @media (hover:hover) and (pointer:fine){ .side a:hover{color:var(--ink)} }
+
+  /* the work-in-progress opening */
+  .ohero{background:var(--y);padding:clamp(110px,12vw,160px) clamp(22px,5vw,72px) clamp(40px,5vw,64px);border-bottom:1px solid var(--ink)}
+  .otag{display:inline-flex;align-items:center;gap:10px;font:600 12px/1 var(--m);letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:var(--y);padding:8px 12px;margin:0 0 26px}
+  .otag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--y)}
+  .ohero h1{font:700 clamp(52px,8vw,120px)/.95 var(--f);letter-spacing:-.02em;margin:0 0 18px}
+  .ohero .oline{font:500 clamp(20px,2vw,28px)/1.35 var(--f);margin:0 0 30px;max-width:30ch}
+  .ohero .oabout{font:500 16px/1.65 var(--f);max-width:62ch;margin:0 0 34px}
+  .osteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink);background:#fff}
+  .osteps li{padding:16px 16px 18px;border-right:1px solid var(--ink);font:500 14px/1.4 var(--f)}
+  .osteps li:last-child{border-right:0;background:var(--ink);color:#fff}
+  .osteps b{display:block;font:600 11px/1 var(--m);letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+  .osteps li:last-child b{color:var(--y)}
+
+  .slides{display:grid;justify-items:center;gap:clamp(18px,2.4vw,32px);padding:clamp(28px,4vw,56px) 3vw 0}
+  .ch{width:min(1300px,100%);scroll-margin-top:24px;font:600 12px/1 var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--grey);
+    display:flex;align-items:center;gap:14px;margin:clamp(14px,2vw,28px) 0 0}
+  .ch::after{content:"";flex:1;height:1px;background:var(--line)}
+  .ch:first-child{margin-top:0}
+  .slide{width:min(1300px,100%);margin:0;border:1px solid var(--line);line-height:0}
+  .slide img{width:100%;height:auto;display:block}
+
+  .osoon{width:min(1300px,100%);margin:clamp(28px,4vw,56px) auto 0;background:var(--ink);color:#fff;padding:clamp(28px,4vw,48px)}
+  .osoon b{display:block;font:600 12px/1 var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--y);margin-bottom:14px}
+  .osoon p{font:500 clamp(18px,1.8vw,24px)/1.45 var(--f);margin:0;max-width:48ch}
+  .os .endline{border-top-color:var(--line);margin-top:48px}
+
+  @media (max-width:900px){
+    .oswrap{grid-template-columns:minmax(0,1fr)}
+    .side,.oswrap main{min-width:0}
+    .side{position:sticky;top:0;z-index:20;height:auto;padding:0;border-right:0;border-bottom:1px solid var(--line);background:#fff;overflow-x:auto}
+    .side .proj,.side .wip{display:none}
+    .side ol{display:flex;gap:22px;padding:12px 18px;white-space:nowrap}
+    .side a{padding:4px 0}
+    .side a[aria-current="true"]{box-shadow:inset 0 -3px 0 var(--y);padding-left:0}
+    .back{position:relative;top:auto;left:auto;margin:16px 0 12px 16px}
+    .ohero{padding-top:40px}
+    .osteps{grid-template-columns:1fr 1fr}
+    .osteps li:nth-child(2){border-right:0}
+    .osteps li:nth-child(-n+2){border-bottom:1px solid var(--ink)}
+    .slides{padding:24px 0 0}
+    .ch{padding:0 16px;width:100%}
+    .slide{border-left:0;border-right:0}
+  }
+</style>
+</head>
+<body class="os">
+<a class="back" href="work.html#sc"><span aria-hidden="true">←</span> Back to work</a>
+
+<div class="oswrap">
+  <aside class="side" aria-label="Sections">
+    <p class="proj">Outsourced</p>
+    <span class="wip">Work in progress</span>
+    <ol id="toc"></ol>
+  </aside>
+  <main>
+    <section class="ohero" id="wip" aria-label="About this project">
+      <p class="otag">Work in progress · Phase 1 of 2</p>
+      <h1>Outsourced</h1>
+      <p class="oline">A machine that asks who is doing the thinking.</p>
+      <p class="oabout">My ongoing M.Des thesis. It started with a simple sum at a chai stall: why do we reach for a phone to add 17 and 26? Phase 1 looked at how and why people hand their thinking to calculators and AI, through literature, sessions with students and young engineers, and speculative futures. It ends in a design brief. Phase 2 turns that brief into a tangible, old-media object with an AI that asks before it answers. The prototype is being built now.</p>
+      <ol class="osteps" aria-label="Progress">
+        <li><b>Done</b>Research and literature</li>
+        <li><b>Done</b>Primary sessions</li>
+        <li><b>Done</b>Futures and design brief</li>
+        <li><b>Coming soon</b>Prototype</li>
+      </ol>
+    </section>
+    <div class="slides" id="slides"></div>
+    <section class="osoon" aria-label="What comes next">
+      <b>Coming soon</b>
+      <p>The prototype of Outsourced is in progress. This page will grow as phase 2 takes shape.</p>
+    </section>
+  </main>
+</div>
+<p class="endline"><span>© 2026 Vani Singh</span><a class="totop" href="work.html#sc"><span class="rb" aria-hidden="true"></span><span>Back to work</span></a></p>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/site.js" defer></script>
+<script>
+const $=id=>document.getElementById(id);
+/* chapters of the thesis deck; each slide is exported from Figma at 2x (3200 × 1800) */
+const CHAPTERS=[
+  ['origin','Origin',[['02','It started at a chai stall'],['03','Approach: double diamond, speculative core']]],
+  ['literature','Literature review',[['05','Cognitive offloading'],['07','Arithmetic in the brain'],['08','The great calculator controversy'],['11','From calculator to AI'],['12','The newest evidence'],['14','Theory: no thinking tool is neutral'],['15','The gap this thesis works in']]],
+  ['why-now','Why it matters now',[['17','Why now'],['18','India: smart = numbers']]],
+  ['research','Primary research',[['20','Who took part'],['21','The questions'],['25','Results 1: offloading grows from school to work'],['26','Results 2: why people offloaded'],['27','Results 3: what smart means'],['28','Discussions']]],
+  ['futures','Speculative framework',[['30','Five frameworks, one chain'],['36','Gigamap'],['38','Causal layered analysis'],['39','The pivot: from oracle to apprentice'],['40','Four worlds from two uncertainties'],['42','Futures cone'],['45','Backcasting from 2040']]],
+  ['brief','Synthesis and design brief',[['47','Synthesis'],['48','Design brief'],['49','Requirements'],['50','A feedback loop']]],
+  ['exploration','Exploration (phase 2)',[['53','From requirements to a direction'],['54','Why old media?'],['55','Why tactile?'],['56','Why still agentic AI?'],['57','Prototyping Outsourced: the system'],['58','What I am exploring in phase 2'],['61','Outsourced']]]];
+const host=$('slides');let first=true;
+CHAPTERS.forEach(([id,label,slides])=>{
+  const h=document.createElement('h2');h.className='ch';h.id=id;h.textContent=label;host.appendChild(h);
+  slides.forEach(([n,alt])=>{const f=document.createElement('figure');f.className='slide';
+    f.innerHTML=`<img src="projects/outsourced/s${n}.webp" width="3200" height="1800" alt="${alt}" ${first?'':'loading="lazy"'} decoding="async">`;first=false;host.appendChild(f);});
+});
+const SECTIONS=[['wip','Work in progress'],...CHAPTERS.map(c=>[c[0],c[1]])];
+const toc=$('toc');
+SECTIONS.forEach(s=>{const li=document.createElement('li');li.innerHTML=`<a href="#${s[0]}">${s[1]}</a>`;toc.appendChild(li);});
+const links=[...toc.querySelectorAll('a')];
+const spy=()=>{let cur=SECTIONS[0][0];const y=innerHeight*.35;
+  SECTIONS.forEach(s=>{const el=$(s[0]);if(el&&el.getBoundingClientRect().top<y)cur=s[0];});
+  links.forEach(a=>{const on=a.hash==='#'+cur;a.setAttribute('aria-current',on?'true':'false');if(on&&matchMedia('(max-width:900px)').matches)a.scrollIntoView({inline:'center',block:'nearest'});});};
+addEventListener('scroll',spy,{passive:true});addEventListener('load',spy);spy();
+</script>
+</body>
+</html>
