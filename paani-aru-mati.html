@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paani Aru Mati · Vani Singh</title>
+<meta name="description" content="Paani Aru Mati: a visual ethnography of the food culture of the Mising community in Chitadarchuk, Majuli, Assam, becoming an illustrated book by Vani Singh.">
+<link rel="stylesheet" href="css/site.css">
+<style>
+  @font-face{font-family:"Playfair";src:url(playfair-400.woff2) format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"Playfair";src:url(playfair-600.woff2) format("woff2");font-weight:600;font-display:swap}
+  .pm{--mint:#89e1cf;--ink:#151515;--grey:#4d4d4d;--paper:#f6f4ee;--f:"Playfair",Georgia,serif;--m:"Kode Mono",ui-monospace,monospace;background:var(--paper);color:var(--ink)}
+  .back{position:fixed;top:22px;left:24px;z-index:30;display:inline-flex;gap:.5em;align-items:center;padding:10px 16px;border:1px solid var(--ink);background:#fff;color:var(--ink);
+    text-decoration:none;font:600 12px/1 var(--m);letter-spacing:.14em;text-transform:uppercase;box-shadow:3px 3px 0 var(--ink);transition:transform 160ms var(--ease-out),box-shadow 160ms var(--ease-out)}
+  @media (hover:hover) and (pointer:fine){ .back:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)} }
+  .back:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+
+  .pmhero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:100svh}
+  .pmtext{background:var(--mint);padding:clamp(110px,12vw,160px) clamp(22px,5vw,72px) clamp(40px,5vw,64px);display:flex;flex-direction:column;justify-content:center}
+  .pmtag{align-self:flex-start;font:600 12px/1 var(--m);letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:var(--mint);padding:8px 12px;margin:0 0 26px}
+  .pmtext h1{font:600 clamp(52px,7.5vw,112px)/.95 var(--f);letter-spacing:-.01em;margin:0 0 10px}
+  .pmtext .tr{font:400 italic clamp(18px,1.6vw,22px)/1.3 var(--f);margin:0 0 28px;color:#1f3d37}
+  .pmtext .lead{font:400 clamp(20px,1.9vw,26px)/1.4 var(--f);margin:0 0 22px;max-width:30ch}
+  .pmtext .about{font:400 17px/1.7 var(--f);max-width:58ch;margin:0}
+  .pmphoto{margin:0;position:relative;background:#d9d7cf}
+  .pmphoto img{width:100%;height:100%;object-fit:cover;display:block}
+  .pmphoto figcaption{position:absolute;left:16px;bottom:16px;background:#fff;border:1px solid var(--ink);padding:6px 10px;font:600 11px/1.2 var(--m);letter-spacing:.08em;text-transform:uppercase}
+
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);background:#fff}
+  .facts div{padding:22px clamp(16px,2vw,28px) 26px;border-right:1px solid var(--ink)}
+  .facts div:last-child{border-right:0}
+  .facts b{display:block;font:600 11px/1 var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-bottom:12px}
+  .facts p{font:400 18px/1.35 var(--f);margin:0}
+
+  .pmsoon{max-width:1100px;margin:clamp(40px,6vw,80px) auto 0;padding:0 clamp(22px,5vw,72px)}
+  .pmsoon div{background:var(--ink);color:#fff;padding:clamp(28px,4vw,48px)}
+  .pmsoon b{display:block;font:600 12px/1 var(--m);letter-spacing:.16em;text-transform:uppercase;color:var(--mint);margin-bottom:14px}
+  .pmsoon p{font:400 clamp(19px,1.8vw,24px)/1.45 var(--f);margin:0;max-width:46ch}
+  .pm .endline{margin-top:56px}
+
+  @media (max-width:900px){
+    .pmhero{grid-template-columns:minmax(0,1fr);min-height:0}
+    .back{position:relative;top:auto;left:auto;margin:16px 0 12px 16px}
+    .pmtext{padding-top:36px}
+    .pmphoto{aspect-ratio:770/712}
+    .facts{grid-template-columns:1fr 1fr}
+    .facts div:nth-child(2){border-right:0}
+    .facts div:nth-child(-n+2){border-bottom:1px solid var(--ink)}
+  }
+</style>
+</head>
+<body class="pm">
+<a class="back" href="work.html#vc"><span aria-hidden="true">←</span> Back to work</a>
+
+<main>
+  <section class="pmhero" aria-label="About this project">
+    <div class="pmtext">
+      <p class="pmtag">Visual ethnography · Book in progress</p>
+      <h1>Paani Aru Mati</h1>
+      <p class="tr">Water and soil</p>
+      <p class="lead">How the Mising community of Majuli cooks, eats and lives between the river and the land.</p>
+      <p class="about">Fieldwork in Chitadarchuk, a Mising village on Majuli in Assam. I stayed close to one family and worked with six or seven key people, recording recipes, rituals and the everyday link between food, river and soil through photographs, observation and conversation. The research is now becoming an illustrated book.</p>
+    </div>
+    <figure class="pmphoto">
+      <img src="projects/paani/majuli.webp" width="770" height="712" alt="A painted ten-headed effigy rising out of tall kash grass in Majuli">
+      <figcaption>Majuli, Assam</figcaption>
+    </figure>
+  </section>
+
+  <section class="facts" aria-label="Project facts">
+    <div><b>Where</b><p>Chitadarchuk, Majuli, Assam</p></div>
+    <div><b>Community</b><p>Mising</p></div>
+    <div><b>Method</b><p>Photography, observation and interviews with one family and 6–7 key people</p></div>
+    <div><b>Outcome</b><p>An illustrated book</p></div>
+  </section>
+
+  <section class="pmsoon" aria-label="What comes next">
+    <div>
+      <b>Coming soon</b>
+      <p>The book is being designed now. Spreads, photographs and illustrations will appear here as it takes shape.</p>
+    </div>
+  </section>
+</main>
+<p class="endline"><span>© 2026 Vani Singh</span><a class="totop" href="work.html#vc"><span class="rb" aria-hidden="true"></span><span>Back to work</span></a></p>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/site.js" defer></script>
+</body>
+</html>
