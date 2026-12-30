@@ -557,3 +557,16 @@
   .lens{width:min(64vw,260px)}
   .lens h2{font-size:26px}
 }
+
+/* touch screens: no hover, so each project card always shows its own box, its arrow and a clear gap to the next card */
+@media (hover:none){
+  .fc::before{opacity:1;box-shadow:4px 4px 0 #151515}
+  .fc .view::after{opacity:1;transform:none}
+  .fc:active{transform:translate(3px,3px)}
+  .fc:active::before{box-shadow:0 0 0 #151515}
+}
+@media (hover:none) and (max-width:599px){
+  .fstage{row-gap:64px}
+  .pgrid{row-gap:64px}
+  .fc::before{inset:-14px}
+}
